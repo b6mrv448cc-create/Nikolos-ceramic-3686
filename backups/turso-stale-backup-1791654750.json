@@ -1,0 +1,1183 @@
+[
+  {
+    "id": 1,
+    "sortOrder": 0,
+    "data": {
+      "id": 1,
+      "name": "Стакан «PAUSE»",
+      "desc": "Тёмная глина, матовая поверхность, живая серебристая глазурь по краю.",
+      "price": "от 1 710 ₽",
+      "priceNum": 1710,
+      "img": "/item-pause.jpg",
+      "tag": "Стакан",
+      "weight": 450,
+      "boxL": 20,
+      "boxW": 15,
+      "boxH": 15,
+      "variants": [
+        {
+          "label": "Вид 1",
+          "img": "/item-pause.jpg"
+        },
+        {
+          "label": "Вид 2",
+          "img": "/item-pause-2.jpg"
+        }
+      ],
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:41:06.661Z"
+    }
+  },
+  {
+    "id": 2,
+    "sortOrder": 1,
+    "data": {
+      "id": 2,
+      "name": "Стакан «LOVE»",
+      "desc": "Та же форма, другое слово. Графитовая глина и тёплая глазурь.",
+      "price": "от 1 710 ₽",
+      "priceNum": 1710,
+      "img": "/item-love.jpg",
+      "tag": "Стакан",
+      "weight": 450,
+      "boxL": 20,
+      "boxW": 15,
+      "boxH": 15,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 3,
+    "sortOrder": 2,
+    "data": {
+      "id": 3,
+      "name": "Стакан «МЕЧТАЙ»",
+      "desc": "Авторская надпись вдавлена в глину вручную. Каждая буква — след пальца мастера.",
+      "price": "от 1 710 ₽",
+      "priceNum": 1710,
+      "img": "/item-mechta.jpg",
+      "tag": "Стакан",
+      "weight": 450,
+      "boxL": 20,
+      "boxW": 15,
+      "boxH": 15,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 25,
+    "sortOrder": 3,
+    "data": {
+      "id": 25,
+      "name": "Стакан «Шахматы»",
+      "desc": "Молочный фарфор, синий шахматный орнамент. Та же клетка — в формате стакана.",
+      "price": "1 710 ₽",
+      "priceNum": 1710,
+      "img": "/item-stakan-chess.jpg",
+      "tag": "Стакан",
+      "weight": 450,
+      "boxL": 20,
+      "boxW": 15,
+      "boxH": 15,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:40:33.052Z"
+    }
+  },
+  {
+    "id": 20,
+    "sortOrder": 4,
+    "data": {
+      "id": 20,
+      "name": "Кружка «Лицо»",
+      "desc": "Тёмная глина, матовая глазурь. Рельефное лицо вылеплено вручную.",
+      "price": "2 250 ₽",
+      "priceNum": 2250,
+      "img": "/item-face-mug-new.jpg",
+      "tag": "Кружка",
+      "weight": 450,
+      "boxL": 15,
+      "boxW": 11,
+      "boxH": 11,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 19,
+    "sortOrder": 5,
+    "data": {
+      "id": 19,
+      "name": "Кружка «Шахматы»",
+      "desc": "Молочный фарфор, синий шахматный орнамент. Та же идея — в формате кружки.",
+      "price": "2 250 ₽",
+      "priceNum": 2250,
+      "img": "/item-checker-mug.jpg",
+      "tag": "Кружка",
+      "weight": 450,
+      "boxL": 15,
+      "boxW": 11,
+      "boxH": 11,
+      "stock": 3,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 26,
+    "sortOrder": 6,
+    "data": {
+      "id": 26,
+      "name": "Кружка «Дерево»",
+      "desc": "Тёмная глина с текстурой дерева, круглая ручка. Тёплая и приятная в руках.",
+      "price": "2 070 ₽",
+      "priceNum": 2070,
+      "img": "/item-mug-wood.jpg",
+      "tag": "Кружка",
+      "weight": 450,
+      "boxL": 15,
+      "boxW": 11,
+      "boxH": 11,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 27,
+    "sortOrder": 7,
+    "data": {
+      "id": 27,
+      "name": "Кружка «Волны»",
+      "desc": "Светлая глина, синий волнистый орнамент. Лёгкая и изящная форма.",
+      "price": "2 610 ₽",
+      "priceNum": 2610,
+      "img": "/item-mug-waves.jpg",
+      "tag": "Кружка",
+      "weight": 450,
+      "boxL": 15,
+      "boxW": 11,
+      "boxH": 11,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 28,
+    "sortOrder": 8,
+    "data": {
+      "id": 28,
+      "name": "Кружка «Пудель»",
+      "desc": "Авторская роспись — пудель синим контуром. Характер в каждой линии.",
+      "price": "2 610 ₽",
+      "priceNum": 2610,
+      "img": "/item-mug-poodle.jpg",
+      "tag": "Кружка",
+      "weight": 450,
+      "boxL": 15,
+      "boxW": 11,
+      "boxH": 11,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 34,
+    "sortOrder": 9,
+    "data": {
+      "id": 34,
+      "name": "Кружка чёрная с белой глазурью",
+      "desc": "Чёрная глина, светлая живая глазурь по краю. Круглая ручка, приятно держать.",
+      "price": "2 070 ₽",
+      "priceNum": 2070,
+      "img": "/item-mug-black-white.jpg",
+      "tag": "Кружка",
+      "weight": 450,
+      "boxL": 15,
+      "boxW": 11,
+      "boxH": 11,
+      "stock": 1,
+      "variants": [
+        {
+          "label": "Вид 1",
+          "img": "/item-mug-black-white.jpg"
+        },
+        {
+          "label": "Вид 2",
+          "img": "/item-mug-black-white-2.jpg"
+        }
+      ],
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 29,
+    "sortOrder": 10,
+    "data": {
+      "id": 29,
+      "name": "Пиала тёмная авторская",
+      "desc": "Тёмная глина, молочная глазурь снизу. Небольшая, удобно лежит в ладони.",
+      "price": "810 ₽",
+      "priceNum": 810,
+      "img": "/item-piala-dark-1.jpg",
+      "tag": "Пиала",
+      "weight": 300,
+      "boxL": 15,
+      "boxW": 15,
+      "boxH": 8,
+      "stock": 1,
+      "variants": [
+        {
+          "label": "Вид 1",
+          "img": "/item-piala-dark-1.jpg"
+        },
+        {
+          "label": "Вид 2",
+          "img": "/item-piala-dark-2.jpg"
+        },
+        {
+          "label": "Вид 3",
+          "img": "/item-piala-dark-3.jpg"
+        }
+      ],
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 30,
+    "sortOrder": 11,
+    "data": {
+      "id": 30,
+      "name": "Пиала гранёная",
+      "desc": "Тёмная глина, серебристая живая глазурь сверху. Грани подчёркивают форму.",
+      "price": "1 350 ₽",
+      "priceNum": 1350,
+      "img": "/item-piala-faceted.jpg",
+      "tag": "Пиала",
+      "weight": 350,
+      "boxL": 15,
+      "boxW": 15,
+      "boxH": 8,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 35,
+    "sortOrder": 12,
+    "data": {
+      "id": 35,
+      "name": "Пиала с подтёками",
+      "desc": "Тёмная глина, молочная глазурь с живыми подтёками. Каждая — уникальна.",
+      "price": "1 530 ₽",
+      "priceNum": 1530,
+      "img": "/item-piala-drip.jpg",
+      "tag": "Пиала",
+      "weight": 300,
+      "boxL": 15,
+      "boxW": 15,
+      "boxH": 8,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 14,
+    "sortOrder": 13,
+    "data": {
+      "id": 14,
+      "name": "Тарелка «Любовь спасёт мир»",
+      "desc": "Тёмная глазурь и надпись по краю вдавлена вручную. Авторское высказывание в глине.",
+      "price": "2 250 ₽",
+      "priceNum": 2250,
+      "img": "/item-plate-love.jpg",
+      "tag": "Тарелка",
+      "weight": 650,
+      "boxL": 20,
+      "boxW": 20,
+      "boxH": 10,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 15,
+    "sortOrder": 14,
+    "data": {
+      "id": 15,
+      "name": "Тарелка с синей сеткой",
+      "desc": "Геометричный орнамент синей сеткой по белому фону. Чёткий ритм и живая линия.",
+      "price": "2 250 ₽",
+      "priceNum": 2250,
+      "img": "/item-plate-grid-new.jpg",
+      "tag": "Тарелка",
+      "weight": 650,
+      "boxL": 20,
+      "boxW": 20,
+      "boxH": 10,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 21,
+    "sortOrder": 15,
+    "data": {
+      "id": 21,
+      "name": "Тарелка с синей каёмкой",
+      "desc": "Фарфор, глубокая форма с волнистым краем. Синяя полоса по ободу — строго и изящно.",
+      "price": "2 610 ₽",
+      "priceNum": 2610,
+      "img": "/item-plate-edge-new.jpg",
+      "tag": "Тарелка",
+      "weight": 550,
+      "boxL": 20,
+      "boxW": 20,
+      "boxH": 4,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 23,
+    "sortOrder": 16,
+    "data": {
+      "id": 23,
+      "name": "Тарелка с рюшевым краем",
+      "desc": "Фарфор, фестончатый волнистый бортик. Синяя каёмка подчёркивает сложную форму края.",
+      "price": "3 150 ₽",
+      "priceNum": 3150,
+      "img": "/item-plate-ruffle-new.jpg",
+      "tag": "Тарелка",
+      "weight": 550,
+      "boxL": 20,
+      "boxW": 20,
+      "boxH": 4,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 16,
+    "sortOrder": 17,
+    "data": {
+      "id": 16,
+      "name": "Подсвечник-волна",
+      "desc": "Синяя волнистая форма с держателем для свечи. Дерзко и лаконично.",
+      "price": "1 350 ₽",
+      "priceNum": 1350,
+      "img": "/item-candle-wave-1.jpg",
+      "tag": "Декор",
+      "weight": 350,
+      "boxL": 20,
+      "boxW": 15,
+      "boxH": 15,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 17,
+    "sortOrder": 18,
+    "data": {
+      "id": 17,
+      "name": "Подставка для благовоний",
+      "desc": "Волнообразная подставка ручной работы. Подходит для палочек и конусов.",
+      "price": "1 080 ₽",
+      "priceNum": 1080,
+      "img": "/item-incense-wave.jpg",
+      "tag": "Декор",
+      "weight": 350,
+      "boxL": 20,
+      "boxW": 15,
+      "boxH": 15,
+      "stock": 3,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 18,
+    "sortOrder": 19,
+    "data": {
+      "id": 18,
+      "name": "Брошь с розой",
+      "desc": "Лепная брошь с рельефной розой. Доступна в двух цветах: белая и бронзовая.",
+      "price": "1 215 ₽",
+      "priceNum": 1215,
+      "img": "/item-brooch-white.jpg",
+      "tag": "Украшения",
+      "weight": 50,
+      "boxL": 15,
+      "boxW": 10,
+      "boxH": 5,
+      "variants": [
+        {
+          "label": "Белая",
+          "img": "/item-brooch-white.jpg"
+        },
+        {
+          "label": "Бронзовая",
+          "img": "/item-brooch-bronze.jpg"
+        }
+      ],
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 39,
+    "sortOrder": 20,
+    "data": {
+      "id": 39,
+      "name": "Тарелка «Клетка» волнистая",
+      "desc": "Фарфор ручной лепки, синяя клетка по всей поверхности, фигурный волнистый край.",
+      "price": "2 430 ₽",
+      "priceNum": 2430,
+      "img": "/item-plate-grid3-1.jpg",
+      "tag": "Тарелка",
+      "weight": 550,
+      "boxL": 20,
+      "boxW": 20,
+      "boxH": 4,
+      "stock": 1,
+      "variants": [
+        {
+          "label": "Вид 1",
+          "img": "/item-plate-grid3-1.jpg"
+        },
+        {
+          "label": "Вид 2",
+          "img": "/item-plate-grid3-2.jpg"
+        }
+      ],
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 40,
+    "sortOrder": 21,
+    "data": {
+      "id": 40,
+      "name": "Боул коричнево-белый",
+      "desc": "Глубокий боул, тёмная терракотовая глазурь с молочным краем. Ручная работа, живые переходы цвета.",
+      "price": "1 980 ₽",
+      "priceNum": 1980,
+      "img": "/item-bowl-brown-1.jpg",
+      "tag": "Боул",
+      "weight": 500,
+      "boxL": 20,
+      "boxW": 20,
+      "boxH": 12,
+      "stock": 1,
+      "variants": [
+        {
+          "label": "Вид 1",
+          "img": "/item-bowl-brown-1.jpg"
+        },
+        {
+          "label": "Вид 2",
+          "img": "/item-bowl-brown-2.jpg"
+        }
+      ],
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 41,
+    "sortOrder": 22,
+    "data": {
+      "id": 41,
+      "name": "Тарелка волнистая тёмная",
+      "desc": "Глубокая тарелка ручной лепки, живая глазурь с переходами охры и графита, фигурный волнистый край.",
+      "price": "1 620 ₽",
+      "priceNum": 1620,
+      "img": "/item-plate-wavy-1.jpg",
+      "tag": "Тарелка",
+      "weight": 600,
+      "boxL": 22,
+      "boxW": 22,
+      "boxH": 6,
+      "stock": 1,
+      "variants": [
+        {
+          "label": "Вид 1",
+          "img": "/item-plate-wavy-1.jpg"
+        },
+        {
+          "label": "Вид 2",
+          "img": "/item-plate-wavy-2.jpg"
+        }
+      ],
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 45,
+    "sortOrder": 23,
+    "data": {
+      "id": 45,
+      "name": "Кружка «Пиздец»",
+      "desc": "Тёмная глина, матовая глазурь. Дерзкая штампованная надпись по кругу — с юмором и без цензуры.",
+      "price": "2 500 ₽",
+      "priceNum": 2500,
+      "img": "/item-mug-pizdec.jpg",
+      "tag": "Кружка",
+      "weight": 450,
+      "boxL": 15,
+      "boxW": 11,
+      "boxH": 11,
+      "stock": 2,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 46,
+    "sortOrder": 24,
+    "data": {
+      "id": 46,
+      "name": "Бокал со звёздами",
+      "desc": "Бокал на ножке, бежевая глазурь, авторская роспись синими улыбающимися звёздами вручную.",
+      "price": "1 900 ₽",
+      "priceNum": 1900,
+      "img": "/item-goblet-stars.jpg",
+      "tag": "Стакан",
+      "weight": 350,
+      "boxL": 18,
+      "boxW": 12,
+      "boxH": 14,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 47,
+    "sortOrder": 25,
+    "data": {
+      "id": 47,
+      "name": "Бокал «Make Art»",
+      "desc": "Бокал на ножке, бежевая глазурь, авторская надпись «to do: look at art, be art, make art» вручную.",
+      "price": "1 900 ₽",
+      "priceNum": 1900,
+      "img": "/item-goblet-makeart.jpg",
+      "tag": "Стакан",
+      "weight": 350,
+      "boxL": 18,
+      "boxW": 12,
+      "boxH": 14,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 48,
+    "sortOrder": 26,
+    "data": {
+      "id": 48,
+      "name": "Кружка «Настроение»",
+      "desc": "Молочный фарфор, авторская роспись синей глазурью вручную. Честная надпись на тему настроения — с юмором и без цензуры.",
+      "price": "1 900 ₽",
+      "priceNum": 1900,
+      "img": "/item-mug-nastroenie.jpg",
+      "tag": "Кружка",
+      "weight": 450,
+      "boxL": 15,
+      "boxW": 11,
+      "boxH": 11,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 49,
+    "sortOrder": 27,
+    "data": {
+      "id": 49,
+      "name": "Кружка «Everything Will Bee OK»",
+      "desc": "Молочный фарфор, авторская роспись синей глазурью вручную. Надпись «everything will bee ok» с рисунком пчелы — добрая кружка для поддержки.",
+      "price": "2 300 ₽",
+      "priceNum": 2300,
+      "img": "/item-mug-bee-ok.jpg",
+      "tag": "Кружка",
+      "weight": 450,
+      "boxL": 15,
+      "boxW": 11,
+      "boxH": 11,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 50,
+    "sortOrder": 28,
+    "data": {
+      "id": 50,
+      "name": "Кружка «Вино и сыр»",
+      "desc": "Молочный фарфор, авторская роспись синей глазурью вручную. Бокал вина, сыр, багет и круассан — всё для уютного вечера.",
+      "price": "2 300 ₽",
+      "priceNum": 2300,
+      "img": "/item-mug-wine-cheese.jpg",
+      "tag": "Кружка",
+      "weight": 450,
+      "boxL": 15,
+      "boxW": 11,
+      "boxH": 11,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 51,
+    "sortOrder": 29,
+    "data": {
+      "id": 51,
+      "name": "Пиала «Карамельная»",
+      "desc": "Тёплая карамельная глазурь с живыми переходами цвета. Ручная работа, каждая пиала — со своим характером.",
+      "price": "450 ₽",
+      "priceNum": 450,
+      "img": "/item-piala-caramel.jpg",
+      "tag": "Пиала",
+      "weight": 300,
+      "boxL": 15,
+      "boxW": 15,
+      "boxH": 8,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 52,
+    "sortOrder": 30,
+    "data": {
+      "id": 52,
+      "name": "Пиала «Космос»",
+      "desc": "Глубокая сине-чёрная глазурь с эффектом ночного неба. Ручная работа, каждая пиала — со своим характером.",
+      "price": "450 ₽",
+      "priceNum": 450,
+      "img": "/item-piala-cosmos-1.jpg",
+      "tag": "Пиала",
+      "weight": 300,
+      "boxL": 15,
+      "boxW": 15,
+      "boxH": 8,
+      "stock": 1,
+      "variants": [
+        {
+          "label": "Вид 1",
+          "img": "/item-piala-cosmos-1.jpg"
+        },
+        {
+          "label": "Вид 2",
+          "img": "/item-piala-cosmos-2.jpg"
+        }
+      ],
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 53,
+    "sortOrder": 31,
+    "data": {
+      "id": 53,
+      "name": "Кружка в полоску",
+      "desc": "Молочный фарфор, авторская роспись синими полосами вручную. Простая и стильная — на каждый день.",
+      "price": "2 300 ₽",
+      "priceNum": 2300,
+      "img": "/item-mug-stripes.jpg",
+      "tag": "Кружка",
+      "weight": 450,
+      "boxL": 15,
+      "boxW": 11,
+      "boxH": 11,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 54,
+    "sortOrder": 32,
+    "data": {
+      "id": 54,
+      "name": "Кружка «Доброе утро»",
+      "desc": "Молочный фарфор, авторская роспись синей глазурью вручную. Рисунки завтрака — круассан, багет, конверт с посланием и чашка кофе.",
+      "price": "2 300 ₽",
+      "priceNum": 2300,
+      "img": "/item-mug-doodles.jpg",
+      "tag": "Кружка",
+      "weight": 450,
+      "boxL": 15,
+      "boxW": 11,
+      "boxH": 11,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 55,
+    "sortOrder": 33,
+    "data": {
+      "id": 55,
+      "name": "Кружка «Don't Worry»",
+      "desc": "Молочный фарфор, авторская роспись синей глазурью вручную. Надпись «don't worry we will dance together again» — тёплое напоминание о хороших временах.",
+      "price": "2 300 ₽",
+      "priceNum": 2300,
+      "img": "/item-mug-dance-1.jpg",
+      "tag": "Кружка",
+      "weight": 450,
+      "boxL": 15,
+      "boxW": 11,
+      "boxH": 11,
+      "stock": 1,
+      "variants": [
+        {
+          "label": "Вид 1",
+          "img": "/item-mug-dance-1.jpg"
+        },
+        {
+          "label": "Вид 2",
+          "img": "/item-mug-dance-2.jpg"
+        }
+      ],
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 56,
+    "sortOrder": 34,
+    "data": {
+      "id": 56,
+      "name": "Кружка в клетку",
+      "desc": "Молочный фарфор, авторская роспись синей клеткой вручную. Тонкий графичный узор по всей поверхности.",
+      "price": "2 300 ₽",
+      "priceNum": 2300,
+      "img": "/item-mug-grid.jpg",
+      "tag": "Кружка",
+      "weight": 450,
+      "boxL": 15,
+      "boxW": 11,
+      "boxH": 11,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 57,
+    "sortOrder": 35,
+    "data": {
+      "id": 57,
+      "name": "Стакан «I'm Choosing To Be Happy»",
+      "desc": "Тёмная глина, молочная глазурь. Авторская надпись «i'm choosing to be happy today» с улыбкой вручную.",
+      "price": "1 900 ₽",
+      "priceNum": 1900,
+      "img": "/item-cup-happy.jpg",
+      "tag": "Стакан",
+      "weight": 350,
+      "boxL": 18,
+      "boxW": 12,
+      "boxH": 14,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 58,
+    "sortOrder": 36,
+    "data": {
+      "id": 58,
+      "name": "Брошь-сердце с тюльпанами",
+      "desc": "Лепная брошь-сердце, авторская роспись — жёлтые тюльпаны на белом фоне с синим контуром.",
+      "price": "1 400 ₽",
+      "priceNum": 1400,
+      "img": "/item-brooch-heart-lemons.jpg",
+      "tag": "Украшения",
+      "weight": 30,
+      "boxL": 10,
+      "boxW": 10,
+      "boxH": 5,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 59,
+    "sortOrder": 37,
+    "data": {
+      "id": 59,
+      "name": "Брошь-сердце в бирюзовую клетку",
+      "desc": "Лепная брошь-сердце, глазурь в бирюзовую клетку. Ручная работа, каждая — со своим характером.",
+      "price": "1 400 ₽",
+      "priceNum": 1400,
+      "img": "/item-brooch-heart-checker-blue.jpg",
+      "tag": "Украшения",
+      "weight": 30,
+      "boxL": 10,
+      "boxW": 10,
+      "boxH": 5,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 60,
+    "sortOrder": 38,
+    "data": {
+      "id": 60,
+      "name": "Брошь «So Cute»",
+      "desc": "Лепная брошь в форме листа бумаги в линейку, авторская надпись «so cute» вручную.",
+      "price": "1 400 ₽",
+      "priceNum": 1400,
+      "img": "/item-brooch-so-cute.jpg",
+      "tag": "Украшения",
+      "weight": 30,
+      "boxL": 10,
+      "boxW": 10,
+      "boxH": 5,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 61,
+    "sortOrder": 39,
+    "data": {
+      "id": 61,
+      "name": "Брошь с уточкой",
+      "desc": "Лепная брошь, авторская роспись — жёлтая уточка на белом фоне. Милая деталь для образа.",
+      "price": "1 400 ₽",
+      "priceNum": 1400,
+      "img": "/item-brooch-duck.jpg",
+      "tag": "Украшения",
+      "weight": 30,
+      "boxL": 10,
+      "boxW": 10,
+      "boxH": 5,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 62,
+    "sortOrder": 40,
+    "data": {
+      "id": 62,
+      "name": "Брошь-сердце в красную полоску",
+      "desc": "Лепная брошь-сердце, авторская роспись красными полосами вручную.",
+      "price": "1 400 ₽",
+      "priceNum": 1400,
+      "img": "/item-brooch-heart-stripes-red.jpg",
+      "tag": "Украшения",
+      "weight": 30,
+      "boxL": 10,
+      "boxW": 10,
+      "boxH": 5,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 63,
+    "sortOrder": 41,
+    "data": {
+      "id": 63,
+      "name": "Брошь-сердце в зелёную клетку",
+      "desc": "Лепная брошь-сердце, глазурь в зелёную клетку. Ручная работа, каждая — со своим характером.",
+      "price": "1 400 ₽",
+      "priceNum": 1400,
+      "img": "/item-brooch-heart-checker-green.jpg",
+      "tag": "Украшения",
+      "weight": 30,
+      "boxL": 10,
+      "boxW": 10,
+      "boxH": 5,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 64,
+    "sortOrder": 42,
+    "data": {
+      "id": 64,
+      "name": "Брошь-сердце «Be Happy»",
+      "desc": "Лепная брошь-сердце, авторская надпись «be happy» синей глазурью вручную.",
+      "price": "1 400 ₽",
+      "priceNum": 1400,
+      "img": "/item-brooch-be-happy.jpg",
+      "tag": "Украшения",
+      "weight": 30,
+      "boxL": 10,
+      "boxW": 10,
+      "boxH": 5,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 65,
+    "sortOrder": 43,
+    "data": {
+      "id": 65,
+      "name": "Брошь «I Love You» (записка)",
+      "desc": "Лепная брошь в форме листа бумаги в линейку, авторская надпись «i love you» вручную.",
+      "price": "1 400 ₽",
+      "priceNum": 1400,
+      "img": "/item-brooch-i-love-you-note.jpg",
+      "tag": "Украшения",
+      "weight": 30,
+      "boxL": 10,
+      "boxW": 10,
+      "boxH": 5,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 66,
+    "sortOrder": 44,
+    "data": {
+      "id": 66,
+      "name": "Брошь-сердце в синюю полоску",
+      "desc": "Лепная брошь-сердце, авторская роспись синими полосами вручную.",
+      "price": "1 400 ₽",
+      "priceNum": 1400,
+      "img": "/item-brooch-heart-stripes-blue.jpg",
+      "tag": "Украшения",
+      "weight": 30,
+      "boxL": 10,
+      "boxW": 10,
+      "boxH": 5,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 67,
+    "sortOrder": 45,
+    "data": {
+      "id": 67,
+      "name": "Брошь-сердце в розовую клетку",
+      "desc": "Лепная брошь-сердце, глазурь в розовую клетку. Ручная работа, каждая — со своим характером.",
+      "price": "1 400 ₽",
+      "priceNum": 1400,
+      "img": "/item-brooch-heart-checker-pink.jpg",
+      "tag": "Украшения",
+      "weight": 30,
+      "boxL": 10,
+      "boxW": 10,
+      "boxH": 5,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 68,
+    "sortOrder": 46,
+    "data": {
+      "id": 68,
+      "name": "Брошь-сердце «I Love You»",
+      "desc": "Лепная брошь-сердце, авторская надпись «i love you» с маленьким красным сердцем вручную.",
+      "price": "1 400 ₽",
+      "priceNum": 1400,
+      "img": "/item-brooch-i-love-you-heart.jpg",
+      "tag": "Украшения",
+      "weight": 30,
+      "boxL": 10,
+      "boxW": 10,
+      "boxH": 5,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 69,
+    "sortOrder": 47,
+    "data": {
+      "id": 69,
+      "name": "Брошь-сердце в оранжевую полоску",
+      "desc": "Лепная брошь-сердце, авторская роспись оранжевыми полосами вручную.",
+      "price": "1 400 ₽",
+      "priceNum": 1400,
+      "img": "/item-brooch-heart-stripes-orange.jpg",
+      "tag": "Украшения",
+      "weight": 30,
+      "boxL": 10,
+      "boxW": 10,
+      "boxH": 5,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 70,
+    "sortOrder": 48,
+    "data": {
+      "id": 70,
+      "name": "Брошь-сердце «Bitch»",
+      "desc": "Лепная брошь-сердце, дерзкая авторская надпись синей глазурью вручную — с юмором и без цензуры.",
+      "price": "1 400 ₽",
+      "priceNum": 1400,
+      "img": "/item-brooch-bitch.jpg",
+      "tag": "Украшения",
+      "weight": 30,
+      "boxL": 10,
+      "boxW": 10,
+      "boxH": 5,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 71,
+    "sortOrder": 49,
+    "data": {
+      "id": 71,
+      "name": "Кружка «Ocean Waves»",
+      "desc": "Светлая глина, авторская надпись вручную: «I just wanna sit in front of the ocean & listen to the waves».",
+      "price": "2 300 ₽",
+      "priceNum": 2300,
+      "img": "/item-mug-ocean.jpg",
+      "tag": "Кружка",
+      "weight": 400,
+      "boxL": 15,
+      "boxW": 11,
+      "boxH": 11,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 72,
+    "sortOrder": 50,
+    "data": {
+      "id": 72,
+      "name": "Тарелка волнистая оранжевая",
+      "desc": "Волнистый край, живая оранжево-красная глазурь с эффектом мрамора.",
+      "price": "2 300 ₽",
+      "priceNum": 2300,
+      "img": "/item-plate-wavy-orange.jpg",
+      "tag": "Тарелка",
+      "weight": 500,
+      "boxL": 26,
+      "boxW": 26,
+      "boxH": 6,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  },
+  {
+    "id": 73,
+    "sortOrder": 51,
+    "data": {
+      "id": 73,
+      "name": "Чайник рыжий с крапинками",
+      "desc": "Компактный керамический чайник, рыжая глазурь и крапчатая необожжённая база, круглая ручка и носик.",
+      "price": "2 900 ₽",
+      "priceNum": 2900,
+      "img": "/item-teapot-speckled.jpg",
+      "tag": "Прочее",
+      "weight": 450,
+      "boxL": 18,
+      "boxW": 14,
+      "boxH": 12,
+      "stock": 1,
+      "status": "ACTIVE",
+      "createdAt": "2026-09-20T20:35:51.144Z",
+      "updatedAt": "2026-09-20T20:35:51.144Z"
+    }
+  }
+]

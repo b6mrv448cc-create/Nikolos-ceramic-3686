@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useCart } from "../lib/cart";
 import CartModal from "../components/CartModal";
 import QuickViewDrawer from "../components/QuickViewDrawer";
+import WorkshopBookingModal, { type Workshop } from "../components/WorkshopBookingModal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -53,52 +54,35 @@ function HeroParticle({ x, y, size, delay, dur, shape }: { x: number; y: number;
 }
 
 /* ─── DATA ───────────────────────────────────────────────── */
-const products = [
-  { id: 0,  name: "🧪 Тест-оплата (1 ₽)",              desc: "Тестовый товар для проверки оплаты. Можно удалить после проверки.",                              price: "1 ₽",         priceNum: 1,    img: "/item-pause.jpg",         tag: "Тест",       weight: 450, boxL: 20, boxW: 15, boxH: 15 },
-  // ── Стаканы
-  { id: 1,  name: "Стакан «PAUSE»",                     desc: "Тёмная глина, матовая поверхность, живая серебристая глазурь по краю.",                          price: "от 1 900 ₽",  priceNum: 1900, img: "/item-pause.jpg",         tag: "Стакан",     weight: 450, boxL: 20, boxW: 15, boxH: 15, variants: [{ label: "Вид 1", img: "/item-pause.jpg" }, { label: "Вид 2", img: "/item-pause-2.jpg" }] },
-  { id: 2,  name: "Стакан «LOVE»",                      desc: "Та же форма, другое слово. Графитовая глина и тёплая глазурь.",                                   price: "от 1 900 ₽",  priceNum: 1900, img: "/item-love.jpg",          tag: "Стакан",     weight: 450, boxL: 20, boxW: 15, boxH: 15 },
-  { id: 3,  name: "Стакан «МЕЧТАЙ»",                    desc: "Авторская надпись вдавлена в глину вручную. Каждая буква — след пальца мастера.",                 price: "от 1 900 ₽",  priceNum: 1900, img: "/item-mechta.jpg",        tag: "Стакан",     weight: 450, boxL: 20, boxW: 15, boxH: 15 },
-  { id: 4,  name: "Стакан с рельефом",                  desc: "Вертикальные линии, бронзово-серая глазурь. Лаконично и тепло.",                                 price: "от 1 500 ₽",  priceNum: 1500, img: "/item-stakan-ribbed.jpg", tag: "Стакан",     weight: 450, boxL: 20, boxW: 15, boxH: 15, stock: 6 },
-  { id: 25, name: "Стакан «Шахматы»",                   desc: "Молочный фарфор, синий шахматный орнамент. Та же клетка — в формате стакана.",                     price: "1 900 ₽",     priceNum: 1900, img: "/item-stakan-chess.jpg",  tag: "Стакан",     weight: 450, boxL: 20, boxW: 15, boxH: 15, stock: 1 },
-  // ── Кружки
-  { id: 8,  name: "Кружка с цветочками — голубая",      desc: "Авторская роспись голубыми цветами вручную. Фигурная ручка в виде цветка.",                       price: "2 400 ₽",     priceNum: 2400, img: "/item-mug-blue-1.jpg",    tag: "Кружка",     weight: 450, boxL: 15, boxW: 11, boxH: 11 },
-  { id: 11, name: "Кружка с цветочками — красная",      desc: "Авторская роспись красными цветами вручную. Фигурная ручка в виде цветка.",                       price: "2 400 ₽",     priceNum: 2400, img: "/item-mug-red-2.jpg",     tag: "Кружка",     weight: 450, boxL: 15, boxW: 11, boxH: 11 },
-  { id: 20, name: "Кружка «Лицо»",                      desc: "Тёмная глина, матовая глазурь. Рельефное лицо вылеплено вручную.",                                 price: "2 500 ₽",     priceNum: 2500, img: "/item-face-mug-1.jpg",     tag: "Кружка",     weight: 450, boxL: 15, boxW: 11, boxH: 11, variants: [{ label: "1", img: "/item-face-mug-1.jpg" }, { label: "2", img: "/item-face-mug-2.jpg" }] },
-  { id: 19, name: "Кружка «Шахматы»",                   desc: "Молочный фарфор, синий шахматный орнамент. Та же идея — в формате кружки.",                        price: "2 500 ₽",     priceNum: 2500, img: "/item-checker-mug.jpg",    tag: "Кружка",     weight: 450, boxL: 15, boxW: 11, boxH: 11, stock: 3 },
-  { id: 24, name: "Кружка «Минимализм»",                desc: "Тёмная глина, матовая серо-белая глазурь. Лаконичная форма без лишнего — только суть.",               price: "2 300 ₽",     priceNum: 2300, img: "/item-mug-minimal.jpg",     tag: "Кружка",     weight: 450, boxL: 15, boxW: 11, boxH: 11, stock: 1 },
-  { id: 26, name: "Кружка «Дерево»",                   desc: "Тёмная глина с текстурой дерева, круглая ручка. Тёплая и приятная в руках.",                          price: "2 300 ₽",     priceNum: 2300, img: "/item-mug-wood.jpg",         tag: "Кружка",     weight: 450, boxL: 15, boxW: 11, boxH: 11, stock: 1 },
-  { id: 27, name: "Кружка «Волны»",                    desc: "Светлая глина, синий волнистый орнамент. Лёгкая и изящная форма.",                                     price: "2 900 ₽",     priceNum: 2900, img: "/item-mug-waves.jpg",         tag: "Кружка",     weight: 450, boxL: 15, boxW: 11, boxH: 11, stock: 1 },
-  { id: 28, name: "Кружка «Пудель»",                   desc: "Авторская роспись — пудель синим контуром. Характер в каждой линии.",                                  price: "2 900 ₽",     priceNum: 2900, img: "/item-mug-poodle.jpg",        tag: "Кружка",     weight: 450, boxL: 15, boxW: 11, boxH: 11, stock: 1 },
-  { id: 34, name: "Кружка тёмная серебристая",         desc: "Тёмная глина, серебристая живая глазурь. Круглая ручка, приятно держать.",                                price: "2 300 ₽",     priceNum: 2300, img: "/item-mug-silver.jpg",        tag: "Кружка",     weight: 450, boxL: 15, boxW: 11, boxH: 11, stock: 1 },
-  { id: 37, name: "Кружка «Завитки»",                  desc: "Светлая глина, разноцветная роспись завитками. Яркая и живая.",                                           price: "2 500 ₽",     priceNum: 2500, img: "/item-mug-colorful.jpg",      tag: "Кружка",     weight: 450, boxL: 15, boxW: 11, boxH: 11, stock: 1 },
-  // ── Пиалы
-  { id: 5,  name: "Пиалы с живой глазурью",             desc: "Каждая пиала — своего цвета. Розовая, бронзовая, тёмная, серая.",                                 price: "от 1 200 ₽",  priceNum: 1200, img: "/item-pialy-glaze.jpg",   tag: "Пиала",      weight: 400, boxL: 20, boxW: 15, boxH: 15, stock: 12 },
-  { id: 6,  name: "Пиалы «Дерево»",                     desc: "Текстура прожилок дерева в глазури. Тёплые оттенки охры и терракоты.",                            price: "от 1 200 ₽",  priceNum: 1200, img: "/item-pialy-wood.jpg",    tag: "Пиала",      weight: 400, boxL: 20, boxW: 15, boxH: 15, stock: 4 },
-  { id: 7,  name: "Пиалы «Шахматы»",                    desc: "Молочный фарфор снаружи, синий шахматный орнамент внутри.",                                       price: "от 2 400 ₽",  priceNum: 2400, img: "/item-checker-side.jpg",  tag: "Пиала",      weight: 400, boxL: 20, boxW: 15, boxH: 15 },
-  { id: 9,  name: "Пиала ручной работы",                desc: "Лаконичная форма, глубокая тёмная глазурь с белыми разводами. Минимализм в чистом виде.",         price: "1 500 ₽",     priceNum: 1500, img: "/item-piala-big.jpg",     tag: "Пиала",      weight: 400, boxL: 20, boxW: 15, boxH: 15 },
-  { id: 12, name: "Пиала синяя бирюзовая",              desc: "Насыщенная синяя глазурь с бирюзовыми переходами. Удобная форма для чая и закусок.",               price: "900 ₽",       priceNum: 900,  img: "/item-piala-blue.jpg",    tag: "Пиала",      weight: 400, boxL: 20, boxW: 15, boxH: 15 },
-  { id: 13, name: "Пиала для чайных церемоний",         desc: "Небольшая пиала для чайных церемоний. Тёмная матовая глазурь, удобно лежит в руках.",              price: "1 500 ₽",     priceNum: 1500, img: "/item-piala-tea-1.jpg",   tag: "Пиала",      weight: 400, boxL: 20, boxW: 15, boxH: 15 },
-  { id: 29, name: "Пиала тёмная авторская",            desc: "Тёмная глина, молочная глазурь снизу. Небольшая, удобно лежит в ладони.",                           price: "900 ₽",       priceNum: 900,  img: "/item-piala-dark-1.jpg",  tag: "Пиала",      weight: 300, boxL: 15, boxW: 15, boxH: 8,  stock: 1, variants: [{ label: "Вид 1", img: "/item-piala-dark-1.jpg" }, { label: "Вид 2", img: "/item-piala-dark-2.jpg" }, { label: "Вид 3", img: "/item-piala-dark-3.jpg" }] },
-  { id: 30, name: "Пиала гранёная",                    desc: "Тёмная глина, серебристая живая глазурь сверху. Грани подчёркивают форму.",                          price: "1 500 ₽",     priceNum: 1500, img: "/item-piala-faceted.jpg",  tag: "Пиала",      weight: 350, boxL: 15, boxW: 15, boxH: 8,  stock: 1 },
-  { id: 35, name: "Пиала с подтёками",                 desc: "Тёмная глина, молочная глазурь с живыми подтёками. Каждая — уникальна.",                                 price: "900 ₽",       priceNum: 900,  img: "/item-piala-drip.jpg",     tag: "Пиала",      weight: 300, boxL: 15, boxW: 15, boxH: 8,  stock: 1 },
-  { id: 36, name: "Пиала розовая",                     desc: "Живая розово-бордовая глазурь с переходами. Тёплый и насыщенный цвет.",                                  price: "1 200 ₽",     priceNum: 1200, img: "/item-piala-rose-1.jpg",   tag: "Пиала",      weight: 300, boxL: 15, boxW: 15, boxH: 8,  stock: 1, variants: [{ label: "Вид 1", img: "/item-piala-rose-1.jpg" }, { label: "Вид 2", img: "/item-piala-rose-2.jpg" }] },
-  // ── Тарелки
-  { id: 14, name: "Тарелка «Любовь спасёт мир»",        desc: "Тёмная глазурь и надпись по краю вдавлена вручную. Авторское высказывание в глине.",               price: "2 500 ₽",     priceNum: 2500, img: "/item-plate-love.jpg",    tag: "Тарелка",    weight: 650, boxL: 20, boxW: 20, boxH: 10, stock: 1 },
-  { id: 15, name: "Тарелка с синей сеткой",             desc: "Геометричный орнамент синей сеткой по белому фону. Чёткий ритм и живая линия.",                    price: "2 500 ₽",     priceNum: 2500, img: "/item-plate-grid.jpg",    tag: "Тарелка",    weight: 650, boxL: 20, boxW: 20, boxH: 10, stock: 1 },
-  { id: 21, name: "Тарелка с синей каёмкой",             desc: "Фарфор, глубокая форма с волнистым краем. Синяя полоса по ободу — строго и изящно.",               price: "2 900 ₽",     priceNum: 2900, img: "/item-plate-edge-1.jpg",   tag: "Тарелка",    weight: 550, boxL: 20, boxW: 20, boxH: 4,  stock: 1, variants: [{ label: "Вид 1", img: "/item-plate-edge-1.jpg" }, { label: "Вид 2", img: "/item-plate-edge-2.jpg" }] },
-  { id: 22, name: "Тарелка «Клетка»",                    desc: "Фарфор, синий шахматный орнамент по всей поверхности. Та же клетка — в формате тарелки.",          price: "2 900 ₽",     priceNum: 2900, img: "/item-plate-grid.jpg",    tag: "Тарелка",    weight: 550, boxL: 20, boxW: 20, boxH: 4,  stock: 1 },
-  { id: 23, name: "Тарелка с рюшевым краем",             desc: "Фарфор, фестончатый волнистый бортик. Синяя каёмка подчёркивает сложную форму края.",              price: "3 500 ₽",     priceNum: 3500, img: "/item-plate-ruffle-1.jpg", tag: "Тарелка",    weight: 550, boxL: 20, boxW: 20, boxH: 4,  stock: 1, variants: [{ label: "Вид 1", img: "/item-plate-ruffle-1.jpg" }, { label: "Вид 2", img: "/item-plate-ruffle-2.jpg" }] },
-  { id: 33, name: "Тарелка «Клетка» малая",             desc: "Фарфор, синий сетчатый орнамент по всей поверхности. Чёткий ритм и живая линия.",                   price: "2 400 ₽",     priceNum: 2400, img: "/item-plate-grid-2.jpg",   tag: "Тарелка",    weight: 550, boxL: 20, boxW: 20, boxH: 4,  stock: 1 },
-  // ── Декор
-  { id: 10, name: "Подсвечник в форме цветка",          desc: "Лепной подсвечник с ажурными лепестками и росписью. Создаёт мягкий уютный свет.",                  price: "750 ₽",       priceNum: 750,  img: "/item-candle-2.jpg",      tag: "Декор",      weight: 350, boxL: 20, boxW: 15, boxH: 15, stock: 4 },
-  { id: 16, name: "Подсвечник-волна",                   desc: "Синяя волнистая форма с держателем для свечи. Дерзко и лаконично.",                                price: "1 500 ₽",     priceNum: 1500, img: "/item-candle-wave-1.jpg",  tag: "Декор",      weight: 350, boxL: 20, boxW: 15, boxH: 15, stock: 1 },
-  { id: 17, name: "Подставка для благовоний",           desc: "Волнообразная подставка ручной работы. Подходит для палочек и конусов.",                           price: "1 200 ₽",     priceNum: 1200, img: "/item-incense-wave.jpg",   tag: "Декор",      weight: 350, boxL: 20, boxW: 15, boxH: 15, stock: 3 },
-  // ── Украшения
-  { id: 18, name: "Брошь с розой",                      desc: "Лепная брошь с рельефной розой. Доступна в двух цветах: белая и бронзовая.",                       price: "1 350 ₽",     priceNum: 1350, img: "/item-brooch-white.jpg",   tag: "Украшения",  weight: 50,  boxL: 15, boxW: 10, boxH: 5,  variants: [{ label: "Белая", img: "/item-brooch-white.jpg" }, { label: "Бронзовая", img: "/item-brooch-bronze.jpg" }] },
-  { id: 31, name: "Брошь «Сердце — Любовь»",           desc: "Лепная брошь-сердце с надписью. В подарочной коробочке.",                                            price: "1 500 ₽",     priceNum: 1500, img: "/item-brooch-heart-love.jpg", tag: "Украшения", weight: 50,  boxL: 10, boxW: 10, boxH: 4,  stock: 1 },
-  { id: 32, name: "Брошь «Сердце — Хаханьки»",         desc: "Лепная брошь-сердце с надписью. В подарочной коробочке.",                                            price: "1 500 ₽",     priceNum: 1500, img: "/item-brooch-heart-fun.jpg",  tag: "Украшения", weight: 50,  boxL: 10, boxW: 10, boxH: 4,  stock: 1 },
-];
+/* NOTE: there is intentionally NO static product list here any more. Every product shown (catalog
+   grid AND the featured block) comes from the live catalog (/api/products, /api/featured), so
+   stale prices / sold-out / archived items can never reappear from a hardcoded copy. */
+
+/** Additive AI/manual inscription-or-color variants — separate from the legacy photo-view `variants` above. */
+type OptionVariant = { id: string; label: string; inscription?: string; color?: string; img?: string; imgThumb?: string; images?: string[]; imagesThumb?: string[] };
+type Product = {
+  id: number;
+  name: string;
+  desc: string;
+  price: string;
+  priceNum: number;
+  img: string;
+  tag: string;
+  weight: number;
+  boxL: number;
+  boxW: number;
+  boxH: number;
+  stock?: number;
+  status?: "ACTIVE" | "OUT_OF_STOCK" | "DRAFT" | "ARCHIVED";
+  variants?: { label: string; img: string }[];
+  variantType?: "inscription" | "color" | "color_inscription";
+  optionVariants?: OptionVariant[];
+  /** Additive — the admin-managed photo gallery, cover photo first. Falls back to just `img` when absent (legacy products). */
+  images?: string[];
+  /** Additive — lighter thumb-size derivative of `img`/`images`, used for catalog cards. Absent on legacy/static products: falls back to `img`, same photo, same as before. */
+  imgThumb?: string;
+  imagesThumb?: string[];
+};
 
 const values = [
   { num: "01", title: "Каждое изделие уникально", text: "Нет двух одинаковых. Форма, цвет, фактура — всё складывается в единственный экземпляр." },
@@ -142,21 +126,8 @@ function SplitWords({ text, className = "" }: { text: string; className?: string
 const isMobile = typeof window !== "undefined" && window.matchMedia("(hover: none)").matches;
 function TiltCard({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (isMobile) return;
-    const el = ref.current; if (!el) return;
-    const r = el.getBoundingClientRect();
-    const x = ((e.clientX - r.left) / r.width - 0.5) * 14;
-    const y = ((e.clientY - r.top) / r.height - 0.5) * -14;
-    gsap.to(el, { rotateY: x, rotateX: y, transformPerspective: 800, duration: 0.4, ease: "power2.out" });
-  };
-  const handleLeave = () => {
-    if (isMobile) return;
-    const el = ref.current; if (!el) return;
-    gsap.to(el, { rotateY: 0, rotateX: 0, duration: 0.7, ease: "elastic.out(1,0.5)" });
-  };
   return (
-    <div ref={ref} className={className} onMouseMove={handleMove} onMouseLeave={handleLeave} style={{ transformStyle: "preserve-3d" }}>
+    <div ref={ref} className={className}>
       {children}
     </div>
   );
@@ -199,49 +170,143 @@ export default function IndexPage() {
   const [paymentStatus, setPaymentStatus] = useState<"success" | "fail" | null>(null);
   const [activeTag, setActiveTag] = useState<string>("Все");
   const [selectedVariants, setSelectedVariants] = useState<Record<number, number>>({});
-  const [liveProducts, setLiveProducts] = useState(products);
-  const [quickView, setQuickView] = useState<typeof products[0] | null>(null);
+  const [selectedOptionVariants, setSelectedOptionVariants] = useState<Record<number, number>>({});
+  const [liveProducts, setLiveProducts] = useState<Product[]>([]);
+  /** loading → first fetch pending; ready → live catalog received; error → couldn't reach the catalog */
+  const [catalogState, setCatalogState] = useState<"loading" | "ready" | "error">("loading");
+  /** undefined = still loading, null = nothing available right now, Product = live featured product */
+  const [featured, setFeatured] = useState<Product | null | undefined>(undefined);
+  const [quickView, setQuickView] = useState<Product | null>(null);
   const [qvVariant, setQvVariant] = useState(0);
+  const [qvOptionVariant, setQvOptionVariant] = useState(0);
   const gsapAnimated = useRef(false);
+  const [workshops, setWorkshops] = useState<Workshop[]>([]);
+  const [bookingWorkshop, setBookingWorkshop] = useState<Workshop | null>(null);
+  const [bookingAll, setBookingAll] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  /* ── Re-animate product cards when liveProducts changes ── */
   useEffect(() => {
-    if (!gsapAnimated.current) return; // main animation hasn't run yet, skip
-    const cards = document.querySelectorAll<HTMLElement>(".product-card");
-    cards.forEach((card, i) => {
-      ScrollTrigger.create({
-        trigger: card,
-        start: "top 92%",
-        once: true,
-        onEnter: () => {
-          gsap.fromTo(card,
-            { opacity: 0, y: 48, scale: 0.96, filter: "blur(3px)" },
-            { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.9, ease: "power3.out", delay: (i % 4) * 0.09 }
-          );
-        },
-      });
-    });
-  }, [liveProducts]);
-
-  /* ── Load products from API (background refresh, no flash) ── */
-  useEffect(() => {
-    fetch("/api/products")
-      .then(r => r.json())
-      .then((d: { ok: boolean; products: typeof products }) => {
-        if (!d.ok || !d.products?.length) return;
-        setLiveProducts(prev => {
-          const prevIds = prev.map(p => p.id).join(",");
-          const nextIds = d.products.map((p: typeof products[0]) => p.id).join(",");
-          if (prevIds === nextIds) return prev;
-          return d.products;
-        });
+    fetch("/api/workshops")
+      .then((r) => r.json())
+      .then((d: { ok: boolean; workshops: Workshop[] }) => {
+        if (d.ok) setWorkshops(d.workshops);
       })
-      .catch(() => {/* fallback to static */});
+      .catch(() => {});
   }, []);
-  const cursorRef = useRef<HTMLDivElement>(null);
-  const cursorDotRef = useRef<HTMLDivElement>(null);
+
+  /* ── Product cards appear on scroll via IntersectionObserver
+     (independent of page-height recalculation caused by lazy-loaded images,
+     unlike ScrollTrigger which can miss cards when layout shifts) ── */
+  useEffect(() => {
+    const cards = document.querySelectorAll<HTMLElement>(".product-card:not(.card-revealed)");
+    if (cards.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const card = entry.target as HTMLElement;
+            card.classList.add("card-revealed");
+            gsap.fromTo(card,
+              { opacity: 0, y: 48, scale: 0.96, filter: "blur(3px)" },
+              { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.9, ease: "power3.out" }
+            );
+            observer.unobserve(card);
+          }
+        });
+      },
+      { threshold: 0.05, rootMargin: "0px 0px 150px 0px" }
+    );
+
+    cards.forEach((card) => {
+      gsap.set(card, { opacity: 0, y: 48, scale: 0.96, filter: "blur(3px)" });
+      observer.observe(card);
+    });
+
+    // Safety net: reveal any card left un-animated after a short delay
+    // (covers edge cases where observer setup races with fast scrolling)
+    const safetyTimer = setTimeout(() => {
+      document.querySelectorAll<HTMLElement>(".product-card:not(.card-revealed)").forEach((card) => {
+        card.classList.add("card-revealed");
+        gsap.to(card, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out" });
+      });
+    }, 4000);
+
+    return () => {
+      observer.disconnect();
+      clearTimeout(safetyTimer);
+    };
+  }, [liveProducts, activeTag]);
+
+  /* ── Live catalog + featured product. Always replaced with fresh server data (price, stock and
+     status changes included — not only when the id list changes), re-fetched on tab focus and every
+     minute so a product that sells out / gets archived disappears from the recommendations. ── */
+  useEffect(() => {
+    let cancelled = false;
+    // OUT_OF_STOCK is treated as stock 0 so cart / quick view / buttons all agree it can't be bought.
+    const norm = (p: Product): Product => (p.status === "OUT_OF_STOCK" ? { ...p, stock: 0 } : p);
+    const load = async () => {
+      try {
+        const [pr, fr] = await Promise.all([
+          fetch("/api/products", { cache: "no-store" }).then(r => r.json()).catch(() => null),
+          fetch("/api/featured", { cache: "no-store" }).then(r => r.json()).catch(() => null),
+        ]);
+        if (cancelled) return;
+        if (pr?.ok && Array.isArray(pr.products)) {
+          const next = (pr.products as Product[]).map(norm);
+          setLiveProducts(prev => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
+          setCatalogState("ready");
+        } else {
+          setCatalogState(c => (c === "ready" ? c : "error"));
+        }
+        if (fr?.ok) {
+          const nf: Product | null = fr.featured ? norm(fr.featured as Product) : null;
+          setFeatured(prev => (JSON.stringify(prev) === JSON.stringify(nf) ? prev : nf));
+        } else {
+          // Featured endpoint unreachable: keep what we have; otherwise show the elegant fallback.
+          setFeatured(prev => (prev === undefined ? null : prev));
+        }
+      } catch { /* keep the last good data */ }
+    };
+    load();
+    const iv = setInterval(load, 60_000);
+    const onVis = () => { if (document.visibilityState === "visible") load(); };
+    document.addEventListener("visibilitychange", onVis);
+    return () => { cancelled = true; clearInterval(iv); document.removeEventListener("visibilitychange", onVis); };
+  }, []);
+
+  /** Purchasable-now: not sold out and not a test item. Used to count and to sort the catalog. */
+  const isAvailable = (p: Product) => p.tag !== "Тест" && p.status !== "OUT_OF_STOCK" && (p.stock === undefined || p.stock > 0);
+  const catalogVisible = liveProducts.filter(p => p.tag !== "Тест");
+  const availableCount = catalogVisible.filter(isAvailable).length;
+
+  /** Opens the quick view for an exact product. */
+  const openProduct = useCallback((p: Product, varIdx = 0, ovIdx = 0) => {
+    setQuickView(p); setQvVariant(varIdx); setQvOptionVariant(ovIdx);
+  }, []);
+
+  /* ── Deep link: #product-<id> opens that exact product (once the live catalog is known).
+     Keeps the URL in sync while the quick view is open so the link can be shared. ── */
+  const deepLinkHandled = useRef(false);
+  useEffect(() => {
+    if (catalogState !== "ready" || deepLinkHandled.current) return;
+    deepLinkHandled.current = true;
+    const m = window.location.hash.match(/^#product-(\d+)$/);
+    if (!m) return;
+    const target = liveProducts.find(x => x.id === Number(m[1]));
+    if (target) openProduct(target);
+    else document.getElementById("products")?.scrollIntoView();
+  }, [catalogState, liveProducts, openProduct]);
+  useEffect(() => {
+    if (!deepLinkHandled.current) return;
+    const want = quickView ? `#product-${quickView.id}` : "";
+    if (quickView ? window.location.hash !== want : /^#product-\d+$/.test(window.location.hash)) {
+      history.replaceState(null, "", window.location.pathname + window.location.search + want);
+    }
+  }, [quickView]);
+
   const progressRef = useRef<HTMLDivElement>(null);
-  const { add, count } = useCart();
+  const { add, count, isMaxed } = useCart();
 
   /* ── Nav solid ── */
   useEffect(() => {
@@ -272,44 +337,53 @@ export default function IndexPage() {
             .catch(e => console.error("[CDEK] order error:", e));
         } catch { /* ignore */ }
       }
+      // Самовывоз — шлём уведомление в Telegram, раз заказа СДЭК не будет
+      const pickupRaw = sessionStorage.getItem("pickup_pending");
+      if (pickupRaw) {
+        try {
+          const data = JSON.parse(pickupRaw);
+          sessionStorage.removeItem("pickup_pending");
+          fetch("/api/orders/pickup-notify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+          })
+            .then(r => r.json())
+            .then(d => console.log("[pickup] notified:", d))
+            .catch(e => console.error("[pickup] notify error:", e));
+        } catch { /* ignore */ }
+      }
     }
     if (status === "fail") setPaymentStatus("fail");
   }, []);
 
+  /* ── Products heading counter: counts what can really be bought right now, and follows live changes ── */
+  const countPlayed = useRef(false);
+  const countTarget = useRef(0);
+  countTarget.current = availableCount;
+  useEffect(() => {
+    const el = document.querySelector(".products-count") as HTMLElement | null;
+    if (!el || catalogState !== "ready") return;
+    if (countPlayed.current) { el.textContent = String(availableCount); return; }
+    const play = () => {
+      if (countPlayed.current) return;
+      countPlayed.current = true;
+      const o = { val: 0 };
+      gsap.to(o, { val: countTarget.current, duration: 1.4, ease: "power2.out",
+        onUpdate: () => { el.textContent = String(Math.round(o.val)); },
+        onComplete: () => { el.textContent = String(countTarget.current); } });
+    };
+    const st = ScrollTrigger.create({ trigger: "#products", start: "top 70%", onEnter: play, once: true });
+    return () => st.kill();
+  }, [catalogState, availableCount]);
+
   /* ── Add to cart ── */
-  const handleAddToCart = useCallback((p: typeof products[0]) => {
-    add({ id: p.id, name: p.name, price: p.priceNum, priceLabel: p.price, img: p.img, weight: p.weight, boxL: p.boxL, boxW: p.boxW, boxH: p.boxH });
+  const handleAddToCart = useCallback((p: Pick<Product, "id" | "name" | "price" | "priceNum" | "img" | "stock"> & Partial<Pick<Product, "weight" | "boxL" | "boxW" | "boxH">>) => {
+    if (isMaxed(p.id, p.stock)) return; // товар закончился — больше не добавляем
+    add({ id: p.id, name: p.name, price: p.priceNum, priceLabel: p.price, img: p.img, weight: p.weight as number, boxL: p.boxL as number, boxW: p.boxW as number, boxH: p.boxH as number, stock: p.stock });
     setAddedId(p.id);
     setTimeout(() => setAddedId(null), 1800);
-  }, [add]);
-
-  /* ── Custom cursor ── */
-  useEffect(() => {
-    if (isMobile) return; // no custom cursor on touch
-    const cursor = cursorRef.current;
-    const dot = cursorDotRef.current;
-    if (!cursor || !dot) return;
-    let mx = 0, my = 0, cx = 0, cy = 0;
-    let rafId: number;
-    const onMove = (e: MouseEvent) => { mx = e.clientX; my = e.clientY; };
-    document.addEventListener("mousemove", onMove, { passive: true });
-    const tick = () => {
-      cx += (mx - cx) * 0.12;
-      cy += (my - cy) * 0.12;
-      cursor.style.transform = `translate(${cx - 20}px, ${cy - 20}px)`;
-      dot.style.transform = `translate(${mx - 3}px, ${my - 3}px)`;
-      rafId = requestAnimationFrame(tick);
-    };
-    rafId = requestAnimationFrame(tick);
-    // Scale on hover
-    const addHover = () => gsap.to(cursor, { scale: 2.2, opacity: 0.6, duration: 0.3 });
-    const removeHover = () => gsap.to(cursor, { scale: 1, opacity: 1, duration: 0.3 });
-    document.querySelectorAll("a, button, .product-card").forEach(el => {
-      el.addEventListener("mouseenter", addHover);
-      el.addEventListener("mouseleave", removeHover);
-    });
-    return () => { document.removeEventListener("mousemove", onMove); cancelAnimationFrame(rafId); };
-  }, []);
+  }, [add, isMaxed]);
 
   /* ── Scroll progress bar ── */
   useEffect(() => {
@@ -467,60 +541,29 @@ export default function IndexPage() {
         });
       });
 
-      /* ── Product cards — появление + hover ── */
-      gsap.utils.toArray<HTMLElement>(".product-card").forEach((card, i) => {
-        // Появление при скролле
-        gsap.fromTo(card,
-          { opacity: 0, y: 48, scale: 0.96, filter: "blur(3px)" },
-          {
-            opacity: 1, y: 0, scale: 1, filter: "blur(0px)",
-            duration: 0.9, ease: "power3.out",
-            delay: (i % 4) * 0.09,
-            scrollTrigger: { trigger: card, start: "top 92%", once: true },
-          }
-        );
-
+      /* ── Product cards — hover эффекты (появление обрабатывается IntersectionObserver'ом) ── */
+      gsap.utils.toArray<HTMLElement>(".product-card").forEach((card) => {
         const img = card.querySelector(".card-img") as HTMLElement | null;
         const overlay = card.querySelector(".card-overlay") as HTMLElement | null;
-        const sheen = card.querySelector(".card-sheen") as HTMLElement | null;
         const info = card.querySelector(".card-info") as HTMLElement | null;
 
         card.addEventListener("mouseenter", () => {
-          gsap.to(card,   { y: -8, scale: 1.012, duration: 0.45, ease: "power2.out",
-            boxShadow: "0 20px 60px rgba(46,42,38,0.18), 0 4px 12px rgba(46,42,38,0.08)" });
-          if (img)     gsap.to(img,     { scale: 1.1, duration: 0.9, ease: "power2.out" });
-          if (overlay) gsap.to(overlay, { opacity: 1, duration: 0.4, ease: "power2.out" });
-          if (sheen)   gsap.fromTo(sheen,
-            { x: "-120%", opacity: 0.6 },
-            { x: "120%",  opacity: 0, duration: 0.7, ease: "power2.out" }
-          );
-          if (info)    gsap.to(info,    { y: -3, duration: 0.4, ease: "power2.out" });
+          gsap.to(card,   { y: -6, duration: 0.5, ease: "power2.out",
+            boxShadow: "0 16px 40px rgba(46,42,38,0.12), 0 3px 10px rgba(46,42,38,0.06)" });
+          if (img)     gsap.to(img,     { scale: 1.04, duration: 1.1, ease: "power2.out" });
+          if (overlay) gsap.to(overlay, { opacity: 1, duration: 0.45, ease: "power2.out" });
+          if (info)    gsap.to(info,    { y: -2, duration: 0.45, ease: "power2.out" });
         });
 
         card.addEventListener("mouseleave", () => {
-          gsap.to(card,   { y: 0, scale: 1, duration: 0.7, ease: "elastic.out(1, 0.5)",
+          gsap.to(card,   { y: 0, duration: 0.6, ease: "power2.out",
             boxShadow: "0 2px 8px rgba(46,42,38,0.04)" });
-          if (img)     gsap.to(img,     { scale: 1, duration: 0.7, ease: "power2.out" });
+          if (img)     gsap.to(img,     { scale: 1, duration: 0.8, ease: "power2.out" });
           if (overlay) gsap.to(overlay, { opacity: 0, duration: 0.35, ease: "power2.inOut" });
-          if (info)    gsap.to(info,    { y: 0, duration: 0.5, ease: "elastic.out(1, 0.5)" });
+          if (info)    gsap.to(info,    { y: 0, duration: 0.45, ease: "power2.out" });
         });
       });
 
-      /* ── Products heading counter ── */
-      const countEl = document.querySelector(".products-count") as HTMLElement | null;
-      if (countEl) {
-        ScrollTrigger.create({
-          trigger: "#products",
-          start: "top 70%",
-          onEnter: () => {
-            gsap.fromTo({ val: 0 }, { val: liveProducts.length }, {
-              duration: 1.4, ease: "power2.out",
-              onUpdate: function () { countEl.textContent = String(Math.round((this as any).targets()[0].val)); },
-            });
-          },
-          once: true,
-        });
-      }
 
       /* ── Value items ── */
       gsap.utils.toArray<HTMLElement>(".value-item").forEach((el, i) => {
@@ -682,11 +725,7 @@ export default function IndexPage() {
 
   /* ─── RENDER ─────────────────────────────────────────── */
   return (
-    <div className="bg-cream min-h-screen overflow-x-hidden" style={{ cursor: "none" }}>
-
-      {/* ── Custom cursor (desktop only) ── */}
-      {!isMobile && <div ref={cursorRef} className="fixed z-[9999] w-10 h-10 rounded-full border border-graphite/40 pointer-events-none mix-blend-difference" style={{ top: 0, left: 0, willChange: "transform" }} />}
-      {!isMobile && <div ref={cursorDotRef} className="fixed z-[9999] w-1.5 h-1.5 rounded-full bg-graphite pointer-events-none" style={{ top: 0, left: 0, willChange: "transform" }} />}
+    <div className="bg-cream min-h-screen overflow-x-hidden">
 
       {/* ── Scroll progress bar ── */}
       <div ref={progressRef} className="fixed top-0 left-0 right-0 z-[9998] h-[2px] origin-left" style={{ background: "var(--color-accent)", transform: "scaleX(0)" }} />
@@ -696,14 +735,24 @@ export default function IndexPage() {
         <a href="#" className="leading-none">
           <img src="/logo-white.png" alt="Nikolos Ceramic" className="h-10 opacity-95" />
         </a>
-        <div className="flex items-center gap-8">
+        <div className="flex items-center gap-6 md:gap-8">
           <div className="hidden md:flex gap-10">
-            {[["#about","О бренде"],["#products","Изделия"],["#order","Заказать"],["#contacts","Контакты"]].map(([href, label]) => (
+            {[["#about","О бренде"],["#products","Изделия"],["#workshops","Мастер-классы"],["#order","Заказать"],["#contacts","Контакты"]].map(([href, label]) => (
               <a key={href} href={href} className="nav-link font-body text-[13px] font-normal tracking-[0.18em] uppercase text-warm-white/80 hover:text-white transition-colors duration-300 no-underline relative">
                 {label}
               </a>
             ))}
           </div>
+          {/* Booking CTA */}
+          {workshops.length > 0 && (
+            <button
+              onClick={() => { setMenuOpen(false); setBookingAll(true); }}
+              className="nav-book-btn font-body text-[11px] md:text-[12px] font-medium tracking-[0.16em] uppercase px-3.5 md:px-5 py-2 md:py-2.5 bg-warm-white text-graphite hover:bg-accent hover:text-warm-white transition-all duration-300 whitespace-nowrap rounded-full hover:-translate-y-0.5"
+            >
+              Записаться
+            </button>
+          )}
+
           {/* Cart button */}
           <button onClick={() => setCartOpen(true)}
             className="relative flex items-center gap-2 text-warm-white/80 hover:text-white transition-colors duration-300"
@@ -719,8 +768,52 @@ export default function IndexPage() {
               </span>
             )}
           </button>
+
+          {/* Burger (mobile) */}
+          <button
+            onClick={() => setMenuOpen((v) => !v)}
+            className="md:hidden text-warm-white/85 hover:text-white transition-colors duration-300"
+            aria-label="Меню"
+          >
+            {menuOpen ? (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            ) : (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+                <line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/>
+              </svg>
+            )}
+          </button>
         </div>
       </nav>
+
+      {/* ═══ MOBILE MENU ═══ */}
+      <div
+        className={`md:hidden fixed inset-0 z-40 transition-opacity duration-300 ${menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`}
+      >
+        <div className="absolute inset-0" style={{ background: "#2E2A26" }} onClick={() => setMenuOpen(false)} />
+        <div className="relative h-full flex flex-col justify-center px-8 gap-1">
+          {[["#about","О бренде"],["#products","Изделия"],["#workshops","Мастер-классы"],["#order","Заказать"],["#contacts","Контакты"]].map(([href, label]) => (
+            <a
+              key={href}
+              href={href}
+              onClick={() => setMenuOpen(false)}
+              className="font-display text-[30px] font-light text-warm-white/90 no-underline py-2.5 border-b border-warm-white/10"
+            >
+              {label}
+            </a>
+          ))}
+          {workshops.length > 0 && (
+            <button
+              onClick={() => { setMenuOpen(false); setBookingAll(true); }}
+              className="mt-8 w-full font-body text-[12px] font-medium tracking-[0.18em] uppercase py-4 bg-warm-white text-graphite"
+            >
+              Записаться на мастер-класс
+            </button>
+          )}
+        </div>
+      </div>
 
       {/* ═══ HERO ═══ */}
       <section ref={heroRef} className="relative h-screen min-h-[600px] overflow-hidden flex items-center">
@@ -769,18 +862,39 @@ export default function IndexPage() {
             Авторская посуда, созданная вручную<br />в маленькой мастерской
           </p>
 
-          <div className="hero-btns flex gap-4 flex-wrap">
-            <span className="hero-btn-item inline-block">
-              <MagneticBtn href="#products" className="btn-main btn-hero-primary">Смотреть изделия</MagneticBtn>
-            </span>
-            <span className="hero-btn-item inline-block">
-              <MagneticBtn href={WA} target="_blank" className="btn-main btn-outline-light inline-flex items-center gap-2">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <div className="hero-btns flex flex-col gap-5">
+            <div className="flex gap-3 flex-wrap">
+              <span className="hero-btn-item inline-block">
+                <button
+                  onClick={() => workshops.length > 0 ? setBookingAll(true) : (window.location.hash = "#workshops")}
+                  className="btn-main btn-hero-primary"
+                >
+                  Записаться на мастер-класс
+                </button>
+              </span>
+              <span className="hero-btn-item inline-block">
+                <MagneticBtn href="#products" className="btn-main btn-outline-light">Смотреть изделия</MagneticBtn>
+              </span>
+            </div>
+
+            <div className="hero-btn-item flex items-center gap-3">
+              <span className="font-body text-[11px] tracking-[0.12em] uppercase text-warm-white/50 hidden sm:inline">Написать:</span>
+              <a href={WA} target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp" className="hero-icon-btn" title="WhatsApp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
                 </svg>
-                Написать в WhatsApp
-              </MagneticBtn>
-            </span>
+              </a>
+              <a href="https://max.ru/u/f9LHodD0cOJEFi0Q" target="_blank" rel="noopener noreferrer" aria-label="Написать в MAX" className="hero-icon-btn" title="MAX">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+              </a>
+              <a href="https://t.me/nikolos_ceramica" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram" className="hero-icon-btn" title="Telegram">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
 
@@ -803,36 +917,6 @@ export default function IndexPage() {
         </div>
       </div>
 
-      {/* ═══ ABOUT ═══ */}
-      <section id="about" className="py-28 md:py-36 px-6 md:px-12 max-w-[1200px] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center">
-          <div ref={aboutText}>
-            <SectionLabel className="mb-6 gsap-fade">О бренде</SectionLabel>
-            <div className="w-10 h-px bg-beige mb-10 line-reveal" />
-            <h2 className="font-display font-light leading-[1.2] text-graphite mb-5 tracking-tight sec-heading"
-              style={{ fontSize: "clamp(40px, 4.5vw, 58px)" }}>
-              <span className="block overflow-hidden"><span className="split-inner inline-block">Вещи с характером</span></span>
-              <span className="block overflow-hidden italic"><span className="split-inner inline-block">и живой фактурой</span></span>
-            </h2>
-            <div className="sec-underline w-12 h-px bg-accent mb-8" />
-            <p className="font-body text-[17px] font-normal leading-[1.9] text-graphite-light mb-6 gsap-fade">
-              Каждое изделие создаётся вручную: от формы до глазури. Поэтому у каждой чашки, тарелки или пиалы есть свой характер, небольшая асимметрия и живая фактура.
-            </p>
-            <p className="font-body text-[17px] font-normal leading-[1.9] text-graphite-light gsap-fade">
-              Это не фабричная посуда, а предметы, которые хочется держать в руках каждый день.
-            </p>
-          </div>
-
-          <div ref={aboutImg} className="relative">
-            <div className="aspect-[4/5] overflow-hidden bg-sand">
-              <img src="/workshop.jpg" alt="Мастерская Nikolos Ceramic" className="about-img-inner w-full h-[115%] object-cover -mt-[7.5%]" />
-            </div>
-            <div className="about-badge absolute -bottom-5 -left-5 bg-graphite text-warm-white px-6 py-4 font-display text-sm tracking-[0.08em] gsap-fade">
-              Мастерская · с 2023
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* ═══ PRODUCTS ═══ */}
       <section id="products" className="bg-warm-white py-24 md:py-32 px-6 md:px-12">
@@ -852,44 +936,87 @@ export default function IndexPage() {
             </p>
           </div>
 
-          {/* ── Featured ── */}
-          <div className="featured-block mb-20 grid grid-cols-1 lg:grid-cols-2 gap-0 bg-warm-white overflow-hidden shadow-[0_4px_40px_rgba(46,42,38,0.08)]">
-            {/* Photo */}
-            <div className="relative h-[440px] lg:h-[560px] overflow-hidden">
-              <img src="/item-checker-detail.jpg" alt="Пиалы Шахматы" className="w-full h-full object-cover" />
-              <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, rgba(46,42,38,0.08) 0%, transparent 60%)" }} />
+          {/* ── Featured — always the live product chosen by /api/featured (admin «Витрина»); never hardcoded ── */}
+          {featured === undefined ? (
+            <div className="featured-block mb-20 grid grid-cols-1 lg:grid-cols-2 gap-0 overflow-hidden rounded-2xl bg-sand/40 animate-pulse" aria-hidden="true">
+              <div className="h-[440px] lg:h-[560px] bg-sand/60" />
+              <div className="hidden lg:block" />
             </div>
-            {/* Text */}
-            <div className="flex flex-col justify-center p-10 lg:p-16 bg-warm-white">
-              <span className="section-label mb-6 block">Хит коллекции</span>
-              <div className="w-8 h-px bg-accent mb-6" />
-              <h3 className="font-display font-light text-graphite leading-[1.05] mb-5" style={{ fontSize: "clamp(36px, 4vw, 56px)" }}>
-                Пиалы<br />«Шахматы»
-              </h3>
-              <p className="font-body text-[14px] font-normal text-graphite-light leading-[1.8] mb-10 max-w-[320px]">
-                Молочный фарфор снаружи, синий шахматный орнамент внутри. Каждая пиала — в единственном экземпляре.
-              </p>
-              <div className="flex items-center gap-8">
-                <div>
-                  <span className="font-body text-[11px] tracking-[0.14em] uppercase text-graphite-light block mb-1">Цена</span>
-                  <span className="font-display text-[34px] font-normal text-graphite leading-none">от 2 400 ₽</span>
+          ) : featured ? (() => {
+            const f = featured;
+            const hasVariants = !!((f.optionVariants && f.optionVariants.length > 0) || (f.variants && f.variants.length > 0));
+            const fMaxed = isMaxed(f.id, f.stock);
+            const open = () => openProduct(f);
+            return (
+            <div id={`featured-product-${f.id}`} data-featured-id={f.id} className="featured-block mb-20 grid grid-cols-1 lg:grid-cols-2 gap-0 bg-warm-white overflow-hidden shadow-[0_4px_40px_rgba(46,42,38,0.08)] rounded-2xl">
+              {/* Photo */}
+              <button type="button" onClick={open} aria-label={`Открыть: ${f.name}`}
+                className="relative block h-[440px] lg:h-[560px] overflow-hidden cursor-pointer text-left bg-sand">
+                <img src={f.img} alt={f.name} className="w-full h-full object-cover" decoding="async" />
+                <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(135deg, rgba(46,42,38,0.08) 0%, transparent 60%)" }} />
+              </button>
+              {/* Text */}
+              <div className="flex flex-col justify-center p-8 sm:p-10 lg:p-16 bg-warm-white min-w-0">
+                <span className="section-label mb-6 block">Выбор мастерской{f.stock === 1 ? " · последний экземпляр" : ""}</span>
+                <div className="w-8 h-px bg-accent mb-6" />
+                <h3 className="font-display font-light text-graphite leading-[1.08] mb-5 break-words line-clamp-4" style={{ fontSize: "clamp(30px, 3.6vw, 50px)" }}>
+                  <button type="button" onClick={open} className="text-left hover:text-accent transition-colors duration-300">{f.name}</button>
+                </h3>
+                <p className="font-body text-[14px] font-normal text-graphite-light leading-[1.8] mb-10 max-w-[360px] line-clamp-5">
+                  {f.desc}
+                </p>
+                <div className="flex items-center flex-wrap gap-x-8 gap-y-5">
+                  <div>
+                    <span className="font-body text-[11px] tracking-[0.14em] uppercase text-graphite-light block mb-1">Цена</span>
+                    <span className="font-display text-[34px] font-normal text-graphite leading-none">{f.price}</span>
+                  </div>
+                  <div className="flex items-center gap-5 flex-wrap">
+                    {hasVariants ? (
+                      <button onClick={open} className="btn-main btn-solid"><span>Выбрать вариант</span></button>
+                    ) : (
+                      <button
+                        disabled={fMaxed}
+                        onClick={() => handleAddToCart(f)}
+                        className={`btn-main ${fMaxed ? "opacity-40 cursor-not-allowed" : "btn-solid"}`}
+                      >
+                        <span>{fMaxed ? "Раскуплено" : addedId === f.id ? "✓ Добавлено" : "В корзину"}</span>
+                      </button>
+                    )}
+                    <button onClick={open} className="font-body text-[11px] tracking-[0.2em] uppercase text-graphite-light border-b border-graphite-light/40 pb-0.5 hover:text-accent hover:border-accent transition-all">
+                      Подробнее
+                    </button>
+                  </div>
                 </div>
-                <button
-                  onClick={() => {
-                    const p = liveProducts.find(x => x.id === 7)!;
-                    add({ id: p.id, name: p.name, price: p.priceNum, priceLabel: p.price, img: p.img, weight: p.weight, boxL: p.boxL, boxW: p.boxW, boxH: p.boxH });
-                  }}
-                  className="btn-main btn-solid"
-                >
-                  <span>В корзину</span>
-                </button>
               </div>
             </div>
-          </div>
+            );
+          })() : (
+            /* Nothing is available right now — calm, on-brand fallback (never a sold or archived product) */
+            <div data-featured-empty className="featured-block mb-20 grid grid-cols-1 lg:grid-cols-2 gap-0 bg-warm-white overflow-hidden shadow-[0_4px_40px_rgba(46,42,38,0.08)] rounded-2xl">
+              <div className="relative h-[260px] lg:h-auto lg:min-h-[420px] overflow-hidden bg-sand">
+                <img src="/item-stakan-ribbed.jpg" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover opacity-80" decoding="async" />
+                <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, rgba(46,42,38,0.18) 0%, transparent 65%)" }} />
+              </div>
+              <div className="flex flex-col justify-center p-8 sm:p-10 lg:p-16 bg-warm-white">
+                <span className="section-label mb-6 block">Скоро в мастерской</span>
+                <div className="w-8 h-px bg-accent mb-6" />
+                <h3 className="font-display font-light text-graphite leading-[1.08] mb-5" style={{ fontSize: "clamp(30px, 3.6vw, 50px)" }}>
+                  Новая партия уже обжигается
+                </h3>
+                <p className="font-body text-[14px] font-normal text-graphite-light leading-[1.8] mb-10 max-w-[360px]">
+                  Все изделия сейчас разобраны. Напишите мне — расскажу, что выйдет из печи следующим, и сделаю на заказ то, что вам по душе.
+                </p>
+                <div className="flex items-center flex-wrap gap-x-8 gap-y-4">
+                  <a href={WA} target="_blank" rel="noopener noreferrer" className="btn-main btn-solid"><span>Написать в WhatsApp</span></a>
+                  <a href="https://t.me/nikolos_ceramica" target="_blank" rel="noopener noreferrer" className="font-body text-[11px] tracking-[0.2em] uppercase text-graphite-light border-b border-graphite-light/40 pb-0.5 hover:text-accent hover:border-accent transition-all">Telegram</a>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* ── Фильтр по категориям ── */}
           <div className="flex flex-wrap gap-2.5 mb-12">
-            {["Все", ...Array.from(new Set(liveProducts.filter(p => p.tag !== "Тест").map(p => p.tag)))].map((tag) => (
+            {["Все", ...Array.from(new Set(catalogVisible.map(p => p.tag)))].map((tag) => (
               <button
                 key={tag}
                 onClick={() => setActiveTag(tag)}
@@ -901,39 +1028,76 @@ export default function IndexPage() {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
-            {liveProducts.filter(p => p.tag !== "Тест" && (activeTag === "Все" || p.tag === activeTag)).map((p, idx) => {
+            {catalogState === "loading" && Array.from({ length: 8 }).map((_, i) => (
+              <div key={`sk-${i}`} className="aspect-[4/5] rounded-2xl bg-sand/50 animate-pulse" aria-hidden="true" />
+            ))}
+            {catalogState === "error" && (
+              <div className="col-span-full text-center py-16 font-body text-[14px] text-graphite-light leading-relaxed">
+                Не удалось загрузить изделия. Обновите страницу или напишите мне в{" "}
+                <a href={WA} target="_blank" rel="noopener noreferrer" className="text-accent border-b border-accent/40">WhatsApp</a>.
+              </div>
+            )}
+            {catalogState === "ready" && catalogVisible.length === 0 && (
+              <div className="col-span-full text-center py-16 font-body text-[14px] text-graphite-light leading-relaxed">
+                Новые изделия появятся совсем скоро.
+              </div>
+            )}
+            {/* Available products first (stable: admin order is kept inside each group); sold-out ones follow */}
+            {[...catalogVisible.filter(p => activeTag === "Все" || p.tag === activeTag)]
+              .sort((a, b) => Number(isAvailable(b)) - Number(isAvailable(a)))
+              .map((p, idx) => {
               const varIdx = selectedVariants[p.id] ?? 0;
-              const activeImg = p.variants ? p.variants[varIdx].img : p.img;
-              const activeName = p.variants ? `${p.name} — ${p.variants[varIdx].label}` : p.name;
+              const hasOptionVariants = !!(p.optionVariants && p.optionVariants.length > 0);
+              const ovIdx = selectedOptionVariants[p.id] ?? 0;
+              const activeOptionVariant = hasOptionVariants ? p.optionVariants![ovIdx] : undefined;
+              const activeImg = activeOptionVariant ? (activeOptionVariant.img ?? p.img) : p.variants ? p.variants[varIdx].img : p.img;
+              // Catalog card uses the lighter thumb-size derivative — falls back to the display
+              // image (then nothing extra happens) on legacy/static products that have no thumb.
+              const activeImgThumb = activeOptionVariant
+                ? (activeOptionVariant.imgThumb ?? activeOptionVariant.img ?? p.imgThumb ?? activeImg)
+                : (p.imgThumb ?? activeImg);
+              const activeName = activeOptionVariant ? `${p.name} — ${activeOptionVariant.label}` : p.variants ? `${p.name} — ${p.variants[varIdx].label}` : p.name;
               const cartItem = { ...p, img: activeImg, name: activeName };
+              const maxed = isMaxed(p.id, p.stock);
               return (
               <TiltCard key={p.id} className="product-card cursor-pointer">
                 {/* Image */}
                 <div className="overflow-hidden aspect-[4/5] bg-sand relative"
-                  onClick={() => { setQuickView(p); setQvVariant(varIdx); }}>
-                  <img src={activeImg} alt={activeName} className="card-img w-full h-full object-cover" loading={idx < 4 ? "eager" : "lazy"} decoding="async" />
+                  onClick={() => openProduct(p, varIdx, ovIdx)}>
+                  <img
+                    src={activeImgThumb}
+                    alt={activeName}
+                    className="card-img w-full h-full object-cover transition-opacity duration-500"
+                    style={{ opacity: 0 }}
+                    loading={idx < 8 ? "eager" : "lazy"}
+                    decoding="async"
+                    ref={(el) => { if (el && el.complete) el.style.opacity = "1"; }}
+                    onLoad={(e) => { (e.target as HTMLImageElement).style.opacity = "1"; }}
+                  />
                   <span className="card-tag">{p.tag}</span>
                   {/* Stock badge */}
                   {p.stock !== undefined && (
-                    <span className={`absolute top-10 right-3 font-body text-[9px] tracking-[0.15em] uppercase px-2 py-1 ${
-                      p.stock === 1 ? "bg-accent text-warm-white" : "bg-graphite/75 text-warm-white backdrop-blur-sm"
+                    <span className={`absolute top-10 right-3 font-body text-[9px] tracking-[0.15em] uppercase px-2 py-1 rounded-md ${
+                      maxed ? "bg-graphite-light/80 text-warm-white backdrop-blur-sm" : p.stock === 1 ? "bg-accent text-warm-white" : "bg-graphite/75 text-warm-white backdrop-blur-sm"
                     }`}>
-                      {p.stock === 1 ? "Последняя" : `Осталось ${p.stock}`}
+                      {maxed ? "В корзине" : p.stock === 1 ? "Последняя" : `Осталось ${p.stock}`}
                     </span>
                   )}
-                  {/* sheen sweep on hover */}
-                  <div className="card-sheen absolute inset-0 pointer-events-none"
-                    style={{ background: "linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.18) 50%, transparent 60%)", transform: "translateX(-120%)" }} />
                   {/* hover overlay */}
                   <div className="card-overlay absolute inset-0 flex items-end justify-between p-5 opacity-0"
                     style={{ background: "linear-gradient(to top, rgba(46,42,38,0.88) 0%, rgba(46,42,38,0.3) 45%, transparent 100%)" }}>
                     <button
                       onClick={(e) => { e.stopPropagation(); handleAddToCart(cartItem); }}
-                      className="font-body text-[11px] tracking-[0.2em] uppercase text-warm-white border-b border-warm-white/40 pb-0.5 hover:border-warm-white transition-all">
-                      {addedId === p.id ? "✓ Добавлено" : "В корзину →"}
+                      disabled={maxed}
+                      className={`font-body text-[11px] tracking-[0.2em] uppercase border-b pb-0.5 transition-all ${
+                        maxed
+                          ? "text-warm-white/40 border-transparent cursor-not-allowed"
+                          : "text-warm-white border-warm-white/40 hover:border-warm-white"
+                      }`}>
+                      {maxed ? "Раскуплено" : addedId === p.id ? "✓ Добавлено" : "В корзину →"}
                     </button>
                     <button
-                      onClick={(e) => { e.stopPropagation(); setQuickView(p); setQvVariant(varIdx); }}
+                      onClick={(e) => { e.stopPropagation(); openProduct(p, varIdx, ovIdx); }}
                       className="font-body text-[11px] tracking-[0.2em] uppercase text-warm-white/70 hover:text-warm-white transition-all">
                       Смотреть
                     </button>
@@ -943,14 +1107,32 @@ export default function IndexPage() {
                 <div className="card-info p-5 pt-4 pb-5">
                   <h3 className="font-display text-[17px] sm:text-[22px] font-normal text-graphite mb-1.5 leading-tight tracking-[0.01em] line-clamp-2">{p.name}</h3>
                   <p className="hidden sm:block font-body text-[13px] text-graphite-light leading-relaxed mb-3 line-clamp-2">{p.desc}</p>
-                  {/* Варианты */}
-                  {p.variants && (
+                  {/* Варианты (надпись/цвет) */}
+                  {hasOptionVariants && (
+                    <div className="flex gap-1.5 mb-3 flex-wrap">
+                      {p.optionVariants!.map((v, vi) => (
+                        <button
+                          key={v.id}
+                          onClick={(e) => { e.stopPropagation(); setSelectedOptionVariants(prev => ({ ...prev, [p.id]: vi })); }}
+                          className={`font-body text-[10px] font-medium tracking-[0.12em] uppercase px-2.5 py-1 border transition-all duration-200 rounded-lg ${
+                            ovIdx === vi
+                              ? "bg-graphite text-warm-white border-graphite"
+                              : "bg-transparent text-graphite-light border-sand hover:border-graphite hover:text-graphite"
+                          }`}
+                        >
+                          {v.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  {/* Варианты (вид) — легаси, не используется одновременно с optionVariants */}
+                  {!hasOptionVariants && p.variants && (
                     <div className="flex gap-1.5 mb-3">
                       {p.variants.map((v, vi) => (
                         <button
                           key={vi}
                           onClick={() => setSelectedVariants(prev => ({ ...prev, [p.id]: vi }))}
-                          className={`font-body text-[10px] font-medium tracking-[0.12em] uppercase px-2.5 py-1 border transition-all duration-200 rounded-sm ${
+                          className={`font-body text-[10px] font-medium tracking-[0.12em] uppercase px-2.5 py-1 border transition-all duration-200 rounded-lg ${
                             varIdx === vi
                               ? "bg-graphite text-warm-white border-graphite"
                               : "bg-transparent text-graphite-light border-sand hover:border-graphite hover:text-graphite"
@@ -964,13 +1146,15 @@ export default function IndexPage() {
                   {/* Price + cart */}
                   <div className="card-price-line">
                     <span className="font-display text-[22px] font-normal text-graphite leading-none">{p.price}</span>
-                    <button onClick={() => handleAddToCart(cartItem)}
+                    <button onClick={() => handleAddToCart(cartItem)} disabled={maxed}
                       className={`font-body text-[10px] font-medium tracking-[0.16em] uppercase border-b pb-0.5 transition-all duration-300 ${
-                        addedId === p.id
+                        maxed
+                          ? "text-graphite-light/40 border-transparent cursor-not-allowed"
+                          : addedId === p.id
                           ? "text-accent border-accent"
                           : "text-graphite-light border-transparent hover:text-accent hover:border-accent"
                       }`}>
-                      {addedId === p.id ? "✓ В корзине" : "В корзину"}
+                      {maxed ? "Раскуплено" : addedId === p.id ? "✓ В корзине" : "В корзину"}
                     </button>
                   </div>
                 </div>
@@ -980,6 +1164,136 @@ export default function IndexPage() {
           </div>
         </div>
       </section>
+
+      {/* ═══ WHY ═══ */}
+      <section className="py-28 md:py-36 px-6 md:px-12 max-w-[1200px] mx-auto">
+        <div className="mb-16 md:mb-20">
+          <SectionLabel className="mb-5 gsap-fade">Ценность</SectionLabel>
+          <h2 className="font-display font-light text-graphite tracking-tight sec-heading overflow-hidden mb-4"
+            style={{ fontSize: "clamp(40px, 4.5vw, 60px)" }}>
+            <span className="split-inner inline-block">Почему ручная работа</span>
+          </h2>
+          <div className="sec-underline w-12 h-px bg-accent" />
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-0">
+          {values.map((item, i) => (
+            <div key={i} className="value-item py-12 px-10 border-t border-sand"
+              style={{ borderRight: i % 2 === 0 ? "1px solid var(--color-sand)" : "none" }}>
+              <div className="value-num font-display text-7xl font-light text-sand leading-none mb-4"
+                data-num={parseInt(item.num)}>
+                {item.num}
+              </div>
+              <h3 className="font-display text-2xl font-normal text-graphite mb-3 leading-snug">{item.title}</h3>
+              <p className="font-body text-[15px] font-normal leading-relaxed text-graphite-light max-w-[300px]">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ═══ ABOUT ═══ */}
+      <section id="about" className="py-28 md:py-36 px-6 md:px-12 max-w-[1200px] mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center">
+          <div ref={aboutText}>
+            <SectionLabel className="mb-6 gsap-fade">О бренде</SectionLabel>
+            <div className="w-10 h-px bg-beige mb-10 line-reveal" />
+            <h2 className="font-display font-light leading-[1.2] text-graphite mb-5 tracking-tight sec-heading"
+              style={{ fontSize: "clamp(40px, 4.5vw, 58px)" }}>
+              <span className="block overflow-hidden"><span className="split-inner inline-block">Вещи с характером</span></span>
+              <span className="block overflow-hidden italic"><span className="split-inner inline-block">и живой фактурой</span></span>
+            </h2>
+            <div className="sec-underline w-12 h-px bg-accent mb-8" />
+            <p className="font-body text-[17px] font-normal leading-[1.9] text-graphite-light mb-6 gsap-fade">
+              Каждое изделие создаётся вручную: от формы до глазури. Поэтому у каждой чашки, тарелки или пиалы есть свой характер, небольшая асимметрия и живая фактура.
+            </p>
+            <p className="font-body text-[17px] font-normal leading-[1.9] text-graphite-light mb-10 gsap-fade">
+              Это не фабричная посуда, а предметы, которые хочется держать в руках каждый день.
+            </p>
+
+            {/* ── Преимущества ── */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
+              {[
+                { title: "100% ручная работа", text: "Без форм и штампов — только руки мастера" },
+                { title: "Экологичные материалы", text: "Натуральная глина и безопасные глазури" },
+                { title: "Единственный экземпляр", text: "Каждая вещь существует в одном виде" },
+                { title: "Мастер-классы для всех", text: "Приходите и попробуйте лепку сами" },
+                { title: "Быстрая связь", text: "Отвечаю в WhatsApp, Telegram и MAX" },
+                { title: "Подарочная упаковка", text: "Каждое изделие бережно упаковано" },
+              ].map((adv, i) => (
+                <div key={i} className="advantage-item flex gap-3 items-start gsap-fade">
+                  <span className="shrink-0 w-6 h-6 rounded-full bg-graphite/5 flex items-center justify-center mt-0.5">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M20 6L9 17l-5-5"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <h4 className="font-body text-[14px] font-semibold text-graphite leading-tight mb-0.5">{adv.title}</h4>
+                    <p className="font-body text-[13px] text-graphite-light leading-snug">{adv.text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div ref={aboutImg} className="relative">
+            <div className="aspect-[4/5] overflow-hidden bg-sand rounded-2xl">
+              <img src="/workshop.jpg" alt="Мастерская Nikolos Ceramic" className="about-img-inner w-full h-[115%] object-cover -mt-[7.5%]" />
+            </div>
+            <div className="about-badge absolute -bottom-5 -left-5 bg-graphite text-warm-white px-6 py-4 font-display text-sm tracking-[0.08em] gsap-fade rounded-xl">
+              Мастерская · с 2023
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ MOODBOARD ═══ */}
+      <section className="bg-cream py-24 md:py-32 px-6 md:px-12 overflow-hidden">
+        <div className="max-w-[1200px] mx-auto">
+          <div className="mb-14 md:mb-16">
+            <SectionLabel className="mb-5 gsap-fade">Атмосфера</SectionLabel>
+            <h2 className="font-display font-light text-graphite tracking-tight sec-heading overflow-hidden mb-4"
+              style={{ fontSize: "clamp(40px, 4.5vw, 60px)" }}>
+              <span className="split-inner inline-block">Мудборд бренда</span>
+            </h2>
+            <div className="sec-underline w-12 h-px bg-accent" />
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
+            {/* Фото товаров */}
+            <div className="moodboard-tile gsap-fade col-span-1 row-span-2 aspect-[3/4] overflow-hidden rounded-2xl">
+              <img src="/item-pause.jpg" alt="" className="w-full h-full object-cover" />
+            </div>
+            <div className="moodboard-tile gsap-fade col-span-1 aspect-square overflow-hidden rounded-2xl">
+              <img src="/item-mug-blue-1.jpg" alt="" className="w-full h-full object-cover" />
+            </div>
+            {/* Цветовые плашки палитры */}
+            <div className="moodboard-tile gsap-fade col-span-1 aspect-square rounded-2xl" style={{ background: "var(--color-graphite)" }} />
+            <div className="moodboard-tile gsap-fade col-span-1 aspect-square overflow-hidden rounded-2xl">
+              <img src="/item-piala-rose-1.jpg" alt="" className="w-full h-full object-cover" />
+            </div>
+            <div className="moodboard-tile gsap-fade col-span-1 row-span-2 aspect-[3/4] overflow-hidden rounded-2xl">
+              <img src="/item-plate-love.jpg" alt="" className="w-full h-full object-cover" />
+            </div>
+            <div className="moodboard-tile gsap-fade col-span-1 aspect-square rounded-2xl" style={{ background: "var(--color-accent)" }} />
+
+            <div className="moodboard-tile gsap-fade col-span-1 aspect-square rounded-2xl" style={{ background: "var(--color-sand)" }} />
+            <div className="moodboard-tile gsap-fade col-span-1 aspect-square overflow-hidden rounded-2xl">
+              <img src="/item-mug-wood.jpg" alt="" className="w-full h-full object-cover" />
+            </div>
+            <div className="moodboard-tile gsap-fade col-span-1 aspect-square rounded-2xl" style={{ background: "var(--color-beige)" }} />
+            <div className="moodboard-tile gsap-fade col-span-1 aspect-square overflow-hidden rounded-2xl">
+              <img src="/item-brooch-white.jpg" alt="" className="w-full h-full object-cover" />
+            </div>
+            <div className="moodboard-tile gsap-fade col-span-1 aspect-square rounded-2xl flex items-center justify-center" style={{ background: "var(--color-warm-white)", border: "1px solid var(--color-sand)" }}>
+              <span className="font-display italic text-sm text-graphite-light">Nikolos</span>
+            </div>
+          </div>
+
+          <p className="font-body text-[13px] text-graphite-light mt-8 max-w-[420px] gsap-fade">
+            Тёплые земляные тона, живая фактура глины и характер ручной работы — то, что объединяет каждое изделие Nikolos Ceramic.
+          </p>
+        </div>
+      </section>
+
 
       {/* ═══ PROCESS ═══ */}
       <section id="process" className="bg-graphite py-24 md:py-32 px-6 md:px-12 overflow-hidden">
@@ -1018,48 +1332,23 @@ export default function IndexPage() {
             <div className="process-video order-1 md:order-2 relative">
               <div className="relative mx-auto" style={{ maxWidth: 340 }}>
                 {/* Decorative border */}
-                <div className="absolute -inset-3 border border-warm-white/8 rounded-sm pointer-events-none" />
+                <div className="absolute -inset-3 border border-warm-white/8 rounded-2xl pointer-events-none" />
                 <video
                   src="/process.mp4"
                   autoPlay
                   loop
                   muted
                   playsInline
-                  className="w-full rounded-sm object-cover"
+                  className="w-full rounded-2xl object-cover"
                   style={{ aspectRatio: "9/16", maxHeight: 600 }}
                 />
                 {/* Gradient overlay at bottom */}
-                <div className="absolute bottom-0 left-0 right-0 h-24 rounded-b-sm"
+                <div className="absolute bottom-0 left-0 right-0 h-24 rounded-b-2xl"
                   style={{ background: "linear-gradient(to top, #2C2B29, transparent)" }} />
               </div>
             </div>
 
           </div>
-        </div>
-      </section>
-
-      {/* ═══ WHY ═══ */}
-      <section className="py-28 md:py-36 px-6 md:px-12 max-w-[1200px] mx-auto">
-        <div className="mb-16 md:mb-20">
-          <SectionLabel className="mb-5 gsap-fade">Ценность</SectionLabel>
-          <h2 className="font-display font-light text-graphite tracking-tight sec-heading overflow-hidden mb-4"
-            style={{ fontSize: "clamp(40px, 4.5vw, 60px)" }}>
-            <span className="split-inner inline-block">Почему ручная работа</span>
-          </h2>
-          <div className="sec-underline w-12 h-px bg-accent" />
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-0">
-          {values.map((item, i) => (
-            <div key={i} className="value-item py-12 px-10 border-t border-sand"
-              style={{ borderRight: i % 2 === 0 ? "1px solid var(--color-sand)" : "none" }}>
-              <div className="value-num font-display text-7xl font-light text-sand leading-none mb-4"
-                data-num={parseInt(item.num)}>
-                {item.num}
-              </div>
-              <h3 className="font-display text-2xl font-normal text-graphite mb-3 leading-snug">{item.title}</h3>
-              <p className="font-body text-[15px] font-normal leading-relaxed text-graphite-light max-w-[300px]">{item.text}</p>
-            </div>
-          ))}
         </div>
       </section>
 
@@ -1101,6 +1390,70 @@ export default function IndexPage() {
         </div>
       </section>
 
+      {/* ═══ WORKSHOPS ═══ */}
+      {workshops.length > 0 && (
+        <section id="workshops" className="bg-warm-white py-24 md:py-32 px-6 md:px-12">
+          <div className="max-w-[1200px] mx-auto">
+            <div className="mb-16 md:mb-20">
+              <SectionLabel className="mb-5 gsap-fade">Своими руками</SectionLabel>
+              <h2 className="font-display font-light text-graphite tracking-tight sec-heading overflow-hidden mb-4"
+                style={{ fontSize: "clamp(40px, 4.5vw, 60px)" }}>
+                <span className="split-inner inline-block">Мастер-классы</span>
+              </h2>
+              <div className="sec-underline w-12 h-px bg-accent mb-6" />
+              <p className="font-body text-[15px] font-normal leading-relaxed text-graphite-light max-w-[520px] gsap-fade">
+                Гончарная лепка и работа на круге в студии на ул. Ямашева, 36. Никакого опыта не нужно.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {workshops.map((w) => (
+                <div key={w.id} className="workshop-card group gsap-fade overflow-hidden bg-warm-white shadow-[0_4px_30px_rgba(46,42,38,0.06)] flex flex-col">
+                  {w.img && (
+                    <div className="relative w-full aspect-[16/10] overflow-hidden bg-cream">
+                      <img
+                        src={w.img}
+                        alt={w.name}
+                        className="workshop-img w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                      />
+                      <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(46,42,38,0.55) 0%, transparent 45%)" }} />
+                      {w.duration && (
+                        <span className="absolute top-4 left-4 flex items-center gap-1.5 bg-warm-white/95 backdrop-blur-sm px-3 py-1.5 rounded-full font-body text-[11px] font-medium tracking-[0.05em] text-graphite">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+                          </svg>
+                          {w.duration}
+                        </span>
+                      )}
+                      <span className="absolute bottom-4 left-4 flex items-center gap-2 text-warm-white">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+                          <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <span className="font-body text-[11px] tracking-[0.16em] uppercase opacity-90">Своими руками</span>
+                      </span>
+                    </div>
+                  )}
+                  <div className="p-8 md:p-10 flex flex-col flex-1">
+                    <h3 className="font-display text-[24px] font-normal text-graphite mb-3 leading-snug">{w.name}</h3>
+                    <p className="font-body text-[14px] leading-relaxed text-graphite-light mb-6 flex-1">{w.desc}</p>
+                    <div className="flex items-center justify-between mb-6 pt-5 border-t border-sand">
+                      <span className="font-body text-[12px] text-graphite-light tracking-[0.05em]">Стоимость от</span>
+                      <span className="font-display text-[28px] font-normal text-graphite">{w.price.toLocaleString("ru-RU")} ₽</span>
+                    </div>
+                    <button
+                      onClick={() => setBookingWorkshop(w)}
+                      className="btn-main btn-solid w-full text-xs tracking-[0.18em]"
+                    >
+                      Записаться
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ═══ CONTACTS ═══ */}
       <section id="contacts" className="bg-cream py-24 md:py-32 px-6 md:px-12">
         <div className="contacts-block max-w-[800px] mx-auto text-center">
@@ -1117,6 +1470,7 @@ export default function IndexPage() {
           <div className="flex justify-center flex-wrap gap-3.5 mb-12">
             {[
               { href: WA, icon: <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>, label: "WhatsApp: +7 953 407-50-07" },
+              { href: "https://max.ru/u/f9LHodD0cOJEFi0Q", icon: <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>, label: "MAX" },
               { href: "https://t.me/nikolos_ceramica", icon: <><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></>, label: "Telegram: @nikolos_ceramica" },
               { href: "https://instagram.com/nikolos_ceramic", icon: <><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></>, label: "Instagram: @nikolos_ceramic" },
             ].map(({ href, icon, label }) => (
@@ -1130,6 +1484,23 @@ export default function IndexPage() {
           <MagneticBtn href={WA} target="_blank" className="btn-main btn-solid text-xs tracking-[0.2em]">
             Купить / написать
           </MagneticBtn>
+
+          {/* ── Мастерская на Яндекс Картах ── */}
+          <div className="mt-20 gsap-fade">
+            <SectionLabel className="mb-5">Мастерская</SectionLabel>
+            <p className="font-body text-[15px] text-graphite-light mb-6">г. Казань, ул. Ямашева, 36</p>
+            <div className="rounded-2xl overflow-hidden shadow-[0_8px_30px_rgba(46,42,38,0.08)]" style={{ height: 380 }}>
+              <iframe
+                src="https://yandex.ru/map-widget/v1/?ll=49.101788%2C55.828809&z=16&pt=49.101788,55.828809,pm2rdm"
+                width="100%"
+                height="100%"
+                frameBorder="0"
+                loading="lazy"
+                title="Nikolos Ceramic на карте — ул. Ямашева, 36, Казань"
+                style={{ border: 0 }}
+              />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1149,11 +1520,33 @@ export default function IndexPage() {
           <span className="font-body text-[11px] font-normal text-beige tracking-[0.06em]">
             Все изделия сделаны вручную
           </span>
+          <a
+            href="/terms"
+            className="font-body text-[11px] font-normal text-graphite-light tracking-[0.06em] underline underline-offset-2 hover:text-graphite transition-colors mt-1"
+          >
+            Пользовательское соглашение
+          </a>
         </div>
       </footer>
 
       {/* ── Cart Modal ── */}
       {cartOpen && <CartModal onClose={() => setCartOpen(false)} />}
+      {bookingWorkshop && <WorkshopBookingModal workshop={bookingWorkshop} onClose={() => setBookingWorkshop(null)} />}
+      {bookingAll && workshops.length > 0 && (
+        <WorkshopBookingModal workshop={workshops[0]} workshops={workshops} onClose={() => setBookingAll(false)} />
+      )}
+
+      {/* ═══ FLOATING MOBILE CTA ═══ */}
+      {workshops.length > 0 && (
+        <button
+          onClick={() => setBookingAll(true)}
+          className={`md:hidden fixed bottom-5 left-4 right-4 z-[45] font-body text-[12px] font-medium tracking-[0.16em] uppercase py-4 bg-graphite text-warm-white shadow-[0_8px_30px_rgba(46,42,38,0.35)] rounded-2xl transition-all duration-500 ${
+            navSolid && !menuOpen && !cartOpen && !bookingWorkshop && !bookingAll ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6 pointer-events-none"
+          }`}
+        >
+          Записаться на мастер-класс
+        </button>
+      )}
       <QuickViewDrawer
         product={quickView}
         onClose={() => setQuickView(null)}
@@ -1161,11 +1554,13 @@ export default function IndexPage() {
         addedId={addedId}
         selectedVariant={qvVariant}
         onVariantChange={setQvVariant}
+        selectedOptionVariant={qvOptionVariant}
+        onOptionVariantChange={setQvOptionVariant}
       />
 
       {/* ── Payment success/fail banner ── */}
       {paymentStatus && (
-        <div className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-[9995] flex items-center gap-4 px-7 py-4 shadow-xl font-body text-[14px] font-normal tracking-wide ${
+        <div className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-[9995] flex items-center gap-4 px-7 py-4 shadow-xl rounded-2xl font-body text-[14px] font-normal tracking-wide ${
           paymentStatus === "success"
             ? "bg-graphite text-warm-white"
             : "bg-red-700 text-white"
@@ -1185,7 +1580,7 @@ export default function IndexPage() {
 
       {/* ── "Added to cart" floating toast ── */}
       {addedId !== null && (
-        <div className="fixed bottom-6 right-6 z-[9994] bg-graphite text-warm-white px-6 py-3.5 font-body text-[13px] font-normal tracking-wide flex items-center gap-3 shadow-xl pointer-events-none">
+        <div className="fixed bottom-6 right-6 z-[9994] bg-graphite text-warm-white px-6 py-3.5 font-body text-[13px] font-normal tracking-wide flex items-center gap-3 shadow-xl rounded-2xl pointer-events-none">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 6L9 17l-5-5"/></svg>
           Добавлено в корзину
         </div>

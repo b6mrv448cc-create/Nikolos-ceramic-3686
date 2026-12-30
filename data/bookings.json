@@ -1,0 +1,30 @@
+[
+  {
+    "workshopId": 1,
+    "workshopName": "Тест",
+    "format": "group",
+    "price": 2000,
+    "name": "Тест Тестов",
+    "phone": "+79991234567",
+    "date": "2026-07-10",
+    "time": "15:00",
+    "people": 1,
+    "id": 1,
+    "createdAt": "2026-07-03T17:39:05.913Z",
+    "status": "new"
+  },
+  {
+    "workshopId": 1,
+    "workshopName": "Мастер-класс по гончарной лепке",
+    "format": "group",
+    "price": 2000,
+    "name": "Тест Проверка",
+    "phone": "+79991234567",
+    "date": "2026-07-15",
+    "time": "15:00",
+    "people": 2,
+    "id": 2,
+    "createdAt": "2026-07-03T17:50:14.644Z",
+    "status": "new"
+  }
+]

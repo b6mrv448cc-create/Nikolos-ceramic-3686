@@ -42,7 +42,7 @@ export default function Mug3D() {
 
     /* ── Load photo texture ── */
     const loader = new THREE.TextureLoader();
-    const tex = loader.load("/mug3d-front.png");
+    const tex = loader.load("/mug3d-front.jpg");
     tex.colorSpace = THREE.SRGBColorSpace;
 
     /* ── Bowl shape via lathe ──

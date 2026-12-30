@@ -1,0 +1,60 @@
+[
+  {
+    "workshopId": 2,
+    "workshopName": "Мастер-класс на гончарном круге",
+    "format": "group",
+    "price": 2300,
+    "name": "-",
+    "phone": "8885",
+    "email": "прпааа",
+    "date": "2026-07-06",
+    "time": "17:00",
+    "people": 1,
+    "id": 1,
+    "createdAt": "2026-07-04T12:56:12.322Z",
+    "status": "new"
+  },
+  {
+    "workshopId": 1,
+    "workshopName": "Мастер-класс по гончарной лепке",
+    "format": "group",
+    "price": 2000,
+    "name": "Николай",
+    "phone": "9534075007",
+    "email": "kolasidorov31@gmail.com",
+    "date": "2026-07-08",
+    "time": "13:00",
+    "people": 1,
+    "id": 2,
+    "createdAt": "2026-07-07T17:12:52.524Z",
+    "status": "new"
+  },
+  {
+    "workshopId": 1,
+    "workshopName": "Мастер-класс по гончарной лепке",
+    "format": "group",
+    "price": 2000,
+    "name": "Тестов Тест",
+    "phone": "9991234567",
+    "date": "2026-08-15",
+    "time": "11:00",
+    "people": 1,
+    "id": 3,
+    "createdAt": "2026-07-07T17:29:33.719Z",
+    "status": "new"
+  },
+  {
+    "workshopId": 1,
+    "workshopName": "Мастер-класс по гончарной лепке",
+    "format": "group",
+    "price": 2000,
+    "name": "Тест Тестов",
+    "phone": "+7 999 123-45-67",
+    "date": "2026-09-20",
+    "time": "11:00",
+    "people": 1,
+    "id": 4,
+    "createdAt": "2026-09-13T11:51:22.114Z",
+    "status": "new"
+  }
+]

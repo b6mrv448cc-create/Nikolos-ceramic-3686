@@ -11,6 +11,7 @@ export interface CartItem {
   boxL: number;         // длина коробки, см
   boxW: number;         // ширина коробки, см
   boxH: number;         // высота коробки, см
+  stock?: number;       // остаток на складе (undefined = не ограничено)
 }
 
 interface CartCtx {
@@ -21,6 +22,7 @@ interface CartCtx {
   clear: () => void;
   total: number;        // сумма в рублях
   count: number;        // кол-во позиций
+  isMaxed: (id: number, stock?: number) => boolean;
 }
 
 const CartContext = createContext<CartCtx | null>(null);
@@ -31,7 +33,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const add = useCallback((item: Omit<CartItem, "quantity">) => {
     setItems(prev => {
       const exists = prev.find(i => i.id === item.id);
-      if (exists) return prev.map(i => i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i);
+      if (exists) {
+        // Не даём добавить больше, чем есть в наличии
+        if (item.stock !== undefined && exists.quantity >= item.stock) return prev;
+        return prev.map(i => i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i);
+      }
+      // Товара нет в наличии вовсе
+      if (item.stock !== undefined && item.stock <= 0) return prev;
       return [...prev, { ...item, quantity: 1 }];
     });
   }, []);
@@ -42,7 +50,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const updateQty = useCallback((id: number, qty: number) => {
     if (qty < 1) return;
-    setItems(prev => prev.map(i => i.id === id ? { ...i, quantity: qty } : i));
+    setItems(prev => prev.map(i => {
+      if (i.id !== id) return i;
+      const capped = i.stock !== undefined ? Math.min(qty, i.stock) : qty;
+      return { ...i, quantity: capped };
+    }));
   }, []);
 
   const clear = useCallback(() => setItems([]), []);
@@ -50,8 +62,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const total = items.reduce((s, i) => s + i.price * i.quantity, 0);
   const count = items.reduce((s, i) => s + i.quantity, 0);
 
+  /** Достиг ли товар предела остатка в корзине (используется, чтобы заблокировать повторное добавление) */
+  const isMaxed = useCallback((id: number, stock?: number) => {
+    if (stock === undefined) return false;
+    const inCart = items.find(i => i.id === id)?.quantity ?? 0;
+    return inCart >= stock;
+  }, [items]);
+
   return (
-    <CartContext.Provider value={{ items, add, remove, updateQty, clear, total, count }}>
+    <CartContext.Provider value={{ items, add, remove, updateQty, clear, total, count, isMaxed }}>
       {children}
     </CartContext.Provider>
   );

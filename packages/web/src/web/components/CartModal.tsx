@@ -7,6 +7,9 @@ function fmt(n: number) { return n.toLocaleString("ru-RU") + " ₽"; }
 function generateOrderId() { return "NK-" + Date.now() + "-" + Math.floor(Math.random() * 1000); }
 
 type Step = "cart" | "delivery" | "form" | "paying";
+type DeliveryMethod = "cdek" | "pickup";
+
+const PICKUP_ADDRESS = "г. Казань, ул. Ямашева, 36";
 
 interface FormData { name: string; phone: string; email: string; comment: string; }
 interface CityOption { code: number; name: string; region: string; }
@@ -19,6 +22,7 @@ export default function CartModal({ onClose }: { onClose: () => void }) {
   const [step, setStep] = useState<Step>("cart");
 
   /* delivery state */
+  const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>("cdek");
   const [cityQuery, setCityQuery] = useState("");
   const [cities, setCities] = useState<CityOption[]>([]);
   const [selectedCity, setSelectedCity] = useState<CityOption | null>(null);
@@ -40,6 +44,14 @@ export default function CartModal({ onClose }: { onClose: () => void }) {
   const [errors, setErrors] = useState<Partial<FormData>>({});
   const [loading, setLoading] = useState(false);
   const [apiError, setApiError] = useState("");
+
+  /* promocode state */
+  const [promoInput, setPromoInput] = useState("");
+  const [promoApplied, setPromoApplied] = useState<{ code: string; discount: number } | null>(null);
+  const [promoLoading, setPromoLoading] = useState(false);
+  const [promoError, setPromoError] = useState("");
+  const discount = promoApplied?.discount ?? 0;
+  const discountedTotal = Math.max(0, total - discount);
 
   const overlayRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -182,26 +194,40 @@ export default function CartModal({ onClose }: { onClose: () => void }) {
     const description = items.map(i => `${i.name} x${i.quantity}`).join(", ");
     const orderId = generateOrderId();
     const origin = window.location.origin;
-    const deliveryPrice = selectedTariff?.price ?? 0;
-    const grandTotal = total + deliveryPrice;
+    const deliveryPrice = deliveryMethod === "cdek" ? (selectedTariff?.price ?? 0) : 0;
+    const grandTotal = discountedTotal + deliveryPrice;
 
-    // Сохраняем данные для СДЭК в sessionStorage — прочитаем после редиректа
-    const cdekData = {
-      orderId,
-      cityCode: selectedCity?.code,
-      tariffCode: selectedTariff?.code,
-      pvzCode: selectedPvz?.code ?? null,
-      address: deliveryAddress || selectedPvz?.address || "",
-      items: items.map(i => ({ name: i.name, price: i.price * 100, quantity: i.quantity })),
-      totalWeight: items.reduce((s, i) => s + (i.weight ?? 500) * i.quantity, 0),
-      boxL: items.reduce((m, i) => Math.max(m, i.boxL ?? 15), 0),
-      boxW: items.reduce((m, i) => Math.max(m, i.boxW ?? 15), 0),
-      boxH: items.reduce((m, i) => Math.max(m, i.boxH ?? 15), 0),
-      customerName: form.name,
-      customerPhone: form.phone,
-      customerEmail: form.email || null,
-    };
-    sessionStorage.setItem("cdek_pending", JSON.stringify(cdekData));
+    if (deliveryMethod === "cdek") {
+      // Сохраняем данные для СДЭК в sessionStorage — прочитаем после редиректа
+      const cdekData = {
+        orderId,
+        cityCode: selectedCity?.code,
+        tariffCode: selectedTariff?.code,
+        pvzCode: selectedPvz?.code ?? null,
+        address: deliveryAddress || selectedPvz?.address || "",
+        items: items.map(i => ({ name: i.name, price: i.price * 100, quantity: i.quantity })),
+        totalWeight: items.reduce((s, i) => s + (i.weight ?? 500) * i.quantity, 0),
+        boxL: items.reduce((m, i) => Math.max(m, i.boxL ?? 15), 0),
+        boxW: items.reduce((m, i) => Math.max(m, i.boxW ?? 15), 0),
+        boxH: items.reduce((m, i) => Math.max(m, i.boxH ?? 15), 0),
+        customerName: form.name,
+        customerPhone: form.phone,
+        customerEmail: form.email || null,
+      };
+      sessionStorage.setItem("cdek_pending", JSON.stringify(cdekData));
+    } else {
+      // Самовывоз — сохраняем данные, чтобы после оплаты отправить уведомление в Telegram
+      const pickupData = {
+        orderId,
+        items: items.map(i => ({ name: i.name, price: i.price * 100, quantity: i.quantity })),
+        total: grandTotal * 100,
+        customerName: form.name,
+        customerPhone: form.phone,
+        customerEmail: form.email || null,
+        comment: form.comment || null,
+      };
+      sessionStorage.setItem("pickup_pending", JSON.stringify(pickupData));
+    }
 
     try {
       const res = await fetch("/api/payment/init", {
@@ -210,7 +236,7 @@ export default function CartModal({ onClose }: { onClose: () => void }) {
         body: JSON.stringify({
           orderId,
           amount: grandTotal * 100,
-          description: description + (selectedTariff ? ` + доставка СДЭК` : ""),
+          description: description + (promoApplied ? ` [промокод ${promoApplied.code}]` : "") + (deliveryMethod === "cdek" ? ` + доставка СДЭК` : ` + самовывоз`),
           customerName: form.name,
           customerPhone: form.phone,
           customerEmail: form.email || undefined,
@@ -223,8 +249,16 @@ export default function CartModal({ onClose }: { onClose: () => void }) {
 
       if (data.ok && data.paymentUrl) {
         // Сохраняем paymentId тоже
-        const pending = JSON.parse(sessionStorage.getItem("cdek_pending") ?? "{}");
-        sessionStorage.setItem("cdek_pending", JSON.stringify({ ...pending, paymentId: data.paymentId }));
+        const storageKey = deliveryMethod === "cdek" ? "cdek_pending" : "pickup_pending";
+        const pending = JSON.parse(sessionStorage.getItem(storageKey) ?? "{}");
+        sessionStorage.setItem(storageKey, JSON.stringify({ ...pending, paymentId: data.paymentId }));
+        if (promoApplied) {
+          fetch("/api/promocodes/use", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ code: promoApplied.code }),
+          }).catch(() => {});
+        }
         clear();
         window.location.href = data.paymentUrl;
       } else {
@@ -239,10 +273,41 @@ export default function CartModal({ onClose }: { onClose: () => void }) {
     }
   };
 
-  const canProceedDelivery = selectedTariff && (
+  const canProceedDelivery = deliveryMethod === "pickup" ? true : Boolean(selectedTariff && (
     selectedTariff.type === "courier" ? deliveryAddress.trim().length > 5 : selectedPvz !== null
-  );
-  const deliveryTotal = total + (selectedTariff?.price ?? 0);
+  ));
+  const deliveryTotal = discountedTotal + (deliveryMethod === "cdek" ? (selectedTariff?.price ?? 0) : 0);
+
+  /* ── Promocode apply ── */
+  const handleApplyPromo = async () => {
+    if (!promoInput.trim()) return;
+    setPromoLoading(true);
+    setPromoError("");
+    try {
+      const res = await fetch("/api/promocodes/check", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: promoInput.trim(), amount: total }),
+      });
+      const data = await res.json() as { ok: boolean; code?: string; discount?: number; error?: string };
+      if (data.ok && data.code && typeof data.discount === "number") {
+        setPromoApplied({ code: data.code, discount: data.discount });
+        setPromoError("");
+      } else {
+        setPromoApplied(null);
+        setPromoError(data.error ?? "Промокод не найден");
+      }
+    } catch {
+      setPromoError("Не удалось проверить промокод");
+    }
+    setPromoLoading(false);
+  };
+
+  const handleRemovePromo = () => {
+    setPromoApplied(null);
+    setPromoInput("");
+    setPromoError("");
+  };
 
   const stepLabels: Record<Step, string> = {
     cart: "Корзина",
@@ -257,7 +322,7 @@ export default function CartModal({ onClose }: { onClose: () => void }) {
       style={{ background: "rgba(58,53,48,0.5)", backdropFilter: "blur(4px)" }}>
       <div className="absolute inset-0" onClick={handleClose} />
 
-      <div ref={panelRef} className="relative z-10 w-full max-w-[540px] h-full bg-cream flex flex-col shadow-2xl overflow-hidden">
+      <div ref={panelRef} className="relative z-10 w-full max-w-[540px] h-full bg-cream flex flex-col shadow-2xl overflow-hidden rounded-l-[28px]">
 
         {/* ── Header ── */}
         <div className="flex items-center justify-between px-8 py-7 border-b border-sand">
@@ -305,7 +370,7 @@ export default function CartModal({ onClose }: { onClose: () => void }) {
                 <div className="flex flex-col gap-5">
                   {items.map(item => (
                     <div key={item.id} className="flex gap-5 items-start pb-5 border-b border-sand last:border-0 last:pb-0">
-                      <div className="w-[80px] h-[96px] flex-shrink-0 overflow-hidden bg-sand">
+                      <div className="w-[80px] h-[96px] flex-shrink-0 overflow-hidden bg-sand rounded-lg">
                         <img src={item.img} alt={item.name} className="w-full h-full object-cover" />
                       </div>
                       <div className="flex-1 min-w-0">
@@ -313,23 +378,65 @@ export default function CartModal({ onClose }: { onClose: () => void }) {
                         <p className="font-body text-[13px] text-graphite-light mb-3">{item.priceLabel}</p>
                         <div className="flex items-center gap-3">
                           <button onClick={() => updateQty(item.id, item.quantity - 1)}
-                            className="w-7 h-7 border border-sand flex items-center justify-center text-graphite hover:border-graphite transition-colors font-light text-lg leading-none">−</button>
+                            className="w-7 h-7 rounded-full border border-sand flex items-center justify-center text-graphite hover:border-graphite hover:scale-110 active:scale-95 transition-all font-light text-lg leading-none">−</button>
                           <span className="font-body text-sm font-normal text-graphite w-4 text-center">{item.quantity}</span>
                           <button onClick={() => updateQty(item.id, item.quantity + 1)}
-                            className="w-7 h-7 border border-sand flex items-center justify-center text-graphite hover:border-graphite transition-colors font-light text-lg leading-none">+</button>
+                            className="w-7 h-7 rounded-full border border-sand flex items-center justify-center text-graphite hover:border-graphite hover:scale-110 active:scale-95 transition-all font-light text-lg leading-none">+</button>
                         </div>
                       </div>
                       <div className="text-right flex flex-col items-end gap-3">
                         <span className="font-display text-[18px] font-normal text-graphite">{fmt(item.price * item.quantity)}</span>
                         <button onClick={() => remove(item.id)}
-                          className="text-beige hover:text-graphite-light transition-colors" aria-label="Удалить">
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                          className="w-7 h-7 rounded-full flex items-center justify-center text-graphite-light/70 border border-sand hover:text-warm-white hover:bg-accent hover:border-accent transition-all duration-200" aria-label="Удалить">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                             <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
                           </svg>
                         </button>
                       </div>
                     </div>
                   ))}
+
+                  {/* Promocode */}
+                  <div className="pt-2">
+                    {promoApplied ? (
+                      <div className="flex items-center justify-between bg-warm-white border border-accent/30 px-4 py-3 rounded-xl">
+                        <div className="flex items-center gap-2">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-accent">
+                            <path d="M20.59 13.41L11 3.83V3H4v7h.83l9.58 9.59a2 2 0 0 0 2.83 0l3.35-3.35a2 2 0 0 0 0-2.83z"/>
+                            <circle cx="6.5" cy="6.5" r="1.5"/>
+                          </svg>
+                          <span className="font-body text-[13px] font-medium text-graphite">
+                            Промокод «{promoApplied.code}» применён — скидка {fmt(promoApplied.discount)}
+                          </span>
+                        </div>
+                        <button onClick={handleRemovePromo} className="text-beige hover:text-graphite-light transition-colors" aria-label="Убрать промокод">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                          </svg>
+                        </button>
+                      </div>
+                    ) : (
+                      <div>
+                        <div className="flex gap-2">
+                          <input
+                            value={promoInput}
+                            onChange={e => { setPromoInput(e.target.value.toUpperCase()); setPromoError(""); }}
+                            onKeyDown={e => { if (e.key === "Enter") handleApplyPromo(); }}
+                            placeholder="Есть промокод?"
+                            className="flex-1 font-body text-[14px] text-graphite bg-warm-white border border-sand px-4 py-2.5 outline-none focus:border-graphite transition-all rounded-xl placeholder:text-beige tracking-[0.05em] uppercase"
+                          />
+                          <button
+                            onClick={handleApplyPromo}
+                            disabled={promoLoading || !promoInput.trim()}
+                            className="px-5 font-body text-[12px] tracking-[0.15em] uppercase text-graphite border border-sand hover:border-graphite rounded-xl transition-all disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
+                          >
+                            {promoLoading ? "…" : "Применить"}
+                          </button>
+                        </div>
+                        {promoError && <p className="mt-2 font-body text-[12px] text-red-500">{promoError}</p>}
+                      </div>
+                    )}
+                  </div>
                 </div>
               )}
             </div>
@@ -339,6 +446,43 @@ export default function CartModal({ onClose }: { onClose: () => void }) {
           {step === "delivery" && (
             <div className="p-8 flex flex-col gap-6">
 
+              {/* Delivery method toggle */}
+              <div>
+                <label className={labelCls}>Способ получения</label>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    onClick={() => setDeliveryMethod("cdek")}
+                    className={`px-4 py-3 border rounded-xl text-left transition-all ${
+                      deliveryMethod === "cdek" ? "border-graphite bg-graphite text-warm-white" : "border-sand text-graphite hover:border-graphite/40"
+                    }`}
+                  >
+                    <span className="font-body text-[14px] font-medium block">Доставка СДЭК</span>
+                    <span className={`font-body text-[11px] block ${deliveryMethod === "cdek" ? "text-warm-white/60" : "text-graphite-light"}`}>По России</span>
+                  </button>
+                  <button
+                    onClick={() => setDeliveryMethod("pickup")}
+                    className={`px-4 py-3 border rounded-xl text-left transition-all ${
+                      deliveryMethod === "pickup" ? "border-graphite bg-graphite text-warm-white" : "border-sand text-graphite hover:border-graphite/40"
+                    }`}
+                  >
+                    <span className="font-body text-[14px] font-medium block">Самовывоз</span>
+                    <span className={`font-body text-[11px] block ${deliveryMethod === "pickup" ? "text-warm-white/60" : "text-graphite-light"}`}>Бесплатно</span>
+                  </button>
+                </div>
+              </div>
+
+              {deliveryMethod === "pickup" && (
+                <div className="p-5 border border-sand bg-warm-white rounded-xl">
+                  <p className="font-body text-[12px] tracking-[0.12em] uppercase text-accent mb-2">Забрать в мастерской</p>
+                  <p className="font-body text-[15px] font-medium text-graphite leading-snug">{PICKUP_ADDRESS}</p>
+                  <p className="font-body text-[13px] text-graphite-light mt-2">
+                    Мы свяжемся с вами, когда заказ будет готов к выдаче. Доставка не потребуется — самовывоз бесплатный.
+                  </p>
+                </div>
+              )}
+
+              {deliveryMethod === "cdek" && (
+              <>
               {/* City search */}
               <div>
                 <label className={labelCls}>Город доставки *</label>
@@ -355,7 +499,7 @@ export default function CartModal({ onClose }: { onClose: () => void }) {
                     </div>
                   )}
                   {cities.length > 0 && (
-                    <div className="absolute top-full left-0 right-0 z-50 bg-cream border border-sand shadow-lg max-h-52 overflow-y-auto">
+                    <div className="absolute top-full left-0 right-0 mt-2 z-50 bg-cream border border-sand shadow-lg max-h-52 overflow-y-auto rounded-xl">
                       {cities.map(city => (
                         <button key={city.code} onClick={() => handleSelectCity(city)}
                           className="w-full text-left px-4 py-3 font-body text-[14px] text-graphite hover:bg-warm-white transition-colors border-b border-sand/50 last:border-0">
@@ -381,7 +525,7 @@ export default function CartModal({ onClose }: { onClose: () => void }) {
                   <div className="flex flex-col gap-2">
                     {tariffs.map(t => (
                       <button key={t.code} onClick={() => handleSelectTariff(t)}
-                        className={`w-full text-left px-4 py-4 border transition-all ${
+                        className={`w-full text-left px-4 py-4 border rounded-xl transition-all ${
                           selectedTariff?.code === t.code
                             ? "border-graphite bg-warm-white"
                             : "border-sand hover:border-graphite-light"
@@ -424,7 +568,7 @@ export default function CartModal({ onClose }: { onClose: () => void }) {
                       value={pvzQuery}
                       onChange={e => handlePvzSearch(e.target.value)}
                       placeholder="Поиск по адресу…"
-                      className="w-full font-body text-[14px] text-graphite bg-warm-white border border-sand px-4 py-2.5 pr-10 outline-none focus:border-graphite transition-colors placeholder:text-beige"
+                      className="w-full font-body text-[14px] text-graphite bg-warm-white border border-sand px-4 py-2.5 pr-10 outline-none focus:border-graphite transition-all rounded-xl placeholder:text-beige"
                     />
                     {pvzQuery ? (
                       <button onClick={() => handlePvzSearch("")}
@@ -442,7 +586,7 @@ export default function CartModal({ onClose }: { onClose: () => void }) {
 
                   {/* Selected PVZ card */}
                   {selectedPvz && (
-                    <div className="p-4 border border-graphite bg-warm-white">
+                    <div className="p-4 border border-graphite bg-warm-white rounded-xl">
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <p className="font-body text-[12px] tracking-[0.12em] uppercase text-accent mb-1">Выбран пункт выдачи</p>
@@ -478,7 +622,7 @@ export default function CartModal({ onClose }: { onClose: () => void }) {
                       <div className="flex flex-col gap-2">
                         {pvzList.map(pvz => (
                           <button key={pvz.code} onClick={() => setSelectedPvz(pvz)}
-                            className={`w-full text-left px-4 py-3 border transition-all ${
+                            className={`w-full text-left px-4 py-3 border rounded-xl transition-all ${
                               selectedPvz?.code === pvz.code
                                 ? "border-graphite bg-warm-white"
                                 : "border-sand hover:border-graphite-light"
@@ -503,7 +647,7 @@ export default function CartModal({ onClose }: { onClose: () => void }) {
                         <button
                           onClick={() => fetchPvz(selectedCity!.code, pvzQuery, pvzPage + 1, true)}
                           disabled={pvzLoadingMore}
-                          className="w-full py-3 border border-sand font-body text-[13px] text-graphite-light hover:border-graphite hover:text-graphite transition-all disabled:opacity-50 flex items-center justify-center gap-2">
+                          className="w-full py-3 border border-sand rounded-xl font-body text-[13px] text-graphite-light hover:border-graphite hover:text-graphite transition-all disabled:opacity-50 flex items-center justify-center gap-2">
                           {pvzLoadingMore ? (
                             <>
                               <div className="w-3.5 h-3.5 border-2 border-sand border-t-accent rounded-full animate-spin" />
@@ -531,9 +675,11 @@ export default function CartModal({ onClose }: { onClose: () => void }) {
                   />
                 </div>
               )}
+              </>
+              )}
 
               {apiError && (
-                <div className="p-4 bg-red-50 border border-red-200 text-red-700 font-body text-sm">{apiError}</div>
+                <div className="p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 font-body text-sm">{apiError}</div>
               )}
             </div>
           )}
@@ -542,20 +688,29 @@ export default function CartModal({ onClose }: { onClose: () => void }) {
           {(step === "form" || step === "paying") && (
             <div className="p-8">
               {/* Order + delivery summary */}
-              <div className="bg-warm-white border border-sand p-5 mb-8">
+              <div className="bg-warm-white border border-sand rounded-xl p-5 mb-8">
                 {items.map(item => (
                   <div key={item.id} className="flex justify-between items-center py-2 first:pt-0 border-b border-sand/60 last:border-0 last:pb-0">
                     <span className="font-body text-[14px] text-graphite-light">{item.name} × {item.quantity}</span>
                     <span className="font-body text-[14px] text-graphite">{fmt(item.price * item.quantity)}</span>
                   </div>
                 ))}
-                {selectedTariff && (
+                {deliveryMethod === "cdek" && selectedTariff && (
                   <div className="flex justify-between items-center pt-2 mt-1 border-t border-sand">
                     <span className="font-body text-[14px] text-graphite-light">
                       СДЭК · {selectedTariff.name}
                       {selectedPvz && <span className="block text-[11px] mt-0.5 text-beige truncate max-w-[220px]">{selectedPvz.address}</span>}
                     </span>
                     <span className="font-body text-[14px] text-graphite">{fmt(selectedTariff.price)}</span>
+                  </div>
+                )}
+                {deliveryMethod === "pickup" && (
+                  <div className="flex justify-between items-center pt-2 mt-1 border-t border-sand">
+                    <span className="font-body text-[14px] text-graphite-light">
+                      Самовывоз
+                      <span className="block text-[11px] mt-0.5 text-beige truncate max-w-[220px]">{PICKUP_ADDRESS}</span>
+                    </span>
+                    <span className="font-body text-[14px] text-graphite">Бесплатно</span>
                   </div>
                 )}
               </div>
@@ -581,7 +736,7 @@ export default function CartModal({ onClose }: { onClose: () => void }) {
               </div>
 
               {apiError && (
-                <div className="mt-5 p-4 bg-red-50 border border-red-200 text-red-700 font-body text-sm">{apiError}</div>
+                <div className="mt-5 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 font-body text-sm">{apiError}</div>
               )}
             </div>
           )}
@@ -600,7 +755,12 @@ export default function CartModal({ onClose }: { onClose: () => void }) {
             <>
               <div className="flex justify-between items-center mb-5">
                 <span className="font-body text-[15px] text-graphite-light">Итого</span>
-                <span className="font-display text-[28px] font-normal text-graphite">{fmt(total)}</span>
+                <div className="text-right">
+                  {discount > 0 && (
+                    <div className="font-body text-[13px] text-beige line-through leading-tight">{fmt(total)}</div>
+                  )}
+                  <span className="font-display text-[28px] font-normal text-graphite">{fmt(discountedTotal)}</span>
+                </div>
               </div>
               <button disabled={items.length === 0} onClick={() => setStep("delivery")}
                 className="w-full btn-main btn-solid text-center disabled:opacity-40 disabled:cursor-not-allowed">
@@ -611,9 +771,11 @@ export default function CartModal({ onClose }: { onClose: () => void }) {
 
           {step === "delivery" && (
             <div className="flex flex-col gap-3">
-              {selectedTariff && (
+              {(deliveryMethod === "pickup" || selectedTariff) && (
                 <div className="flex justify-between items-center mb-1">
-                  <span className="font-body text-[15px] text-graphite-light">Товары + доставка</span>
+                  <span className="font-body text-[15px] text-graphite-light">
+                    {deliveryMethod === "pickup" ? "Товары · самовывоз бесплатно" : "Товары + доставка"}
+                  </span>
                   <span className="font-display text-[24px] font-normal text-graphite">{fmt(deliveryTotal)}</span>
                 </div>
               )}
@@ -660,7 +822,7 @@ const labelCls = "block font-body text-[12px] font-medium tracking-[0.15em] uppe
 function fieldCls(error?: string) {
   return `w-full font-body text-[15px] font-normal text-graphite bg-warm-white border ${
     error ? "border-red-300" : "border-sand"
-  } px-4 py-3 outline-none focus:border-graphite transition-colors placeholder:text-beige`;
+  } px-4 py-3 outline-none focus:border-graphite transition-all rounded-xl placeholder:text-beige`;
 }
 
 function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {

@@ -74,15 +74,51 @@ body {
 .nav-blur img { filter: drop-shadow(0 0 12px rgba(253,250,246,0.08)); }
 
 /* ══════════════════════════════════════
+   MOODBOARD TILES
+══════════════════════════════════════ */
+.moodboard-tile {
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+.moodboard-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(46,42,38,0.1);
+}
+
+/* ══════════════════════════════════════
+   WORKSHOP CARDS
+══════════════════════════════════════ */
+.workshop-card {
+  border-radius: 20px;
+  transition: transform 0.45s cubic-bezier(0.22,1,0.36,1), box-shadow 0.45s ease;
+}
+.workshop-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(46,42,38,0.14);
+}
+.workshop-card .relative.aspect-\[16\/10\] {
+  border-radius: 20px 20px 0 0;
+}
+
+/* ══════════════════════════════════════
    PRODUCT CARDS — refined
 ══════════════════════════════════════ */
 .product-card {
-  border-radius: 2px;
+  border-radius: 20px;
   background: var(--color-warm-white);
   box-shadow: 0 2px 8px rgba(46,42,38,0.04);
   will-change: transform, box-shadow;
   overflow: hidden;
+  transition: box-shadow 0.45s cubic-bezier(0.22,1,0.36,1);
   /* transform управляется GSAP, не CSS */
+}
+.product-card:hover {
+  box-shadow: 0 20px 45px rgba(46,42,38,0.12);
+}
+
+/* Изображение товара — скругление только сверху (карточка сама скруглена) */
+.product-card .aspect-\[4\/5\] {
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
 }
 
 /* Image zoom — управляется GSAP */
@@ -121,8 +157,8 @@ body {
   text-transform: uppercase;
   color: var(--color-graphite-light);
   padding: 5px 12px;
-  border-radius: 1px;
-  transition: background 0.3s ease;
+  border-radius: 8px;
+  transition: background 0.3s ease, transform 0.3s ease;
 }
 .product-card:hover .card-tag {
   background: rgba(253,250,246,1);
@@ -140,12 +176,13 @@ body {
   text-transform: uppercase;
   padding: 16px 42px;
   border: 1px solid;
+  border-radius: 14px;
   cursor: pointer;
   text-decoration: none;
   text-align: center;
   position: relative;
   overflow: hidden;
-  transition: color 0.38s, border-color 0.38s;
+  transition: color 0.38s, border-color 0.38s, transform 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s cubic-bezier(0.22,1,0.36,1);
 }
 .btn-main::before {
   content: "";
@@ -158,6 +195,14 @@ body {
 }
 .btn-main > *, .btn-main span { position: relative; z-index: 1; }
 .btn-main:hover::before { transform: scaleX(1); }
+.btn-main:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(46,42,38,0.16);
+}
+.btn-main:active {
+  transform: translateY(-1px) scale(0.98);
+  transition-duration: 0.15s;
+}
 
 .btn-solid {
   background: var(--color-graphite);
@@ -184,6 +229,31 @@ body {
 .btn-hero-primary:hover { color: var(--color-graphite); }
 
 /* ══════════════════════════════════════
+   HERO ICON BUTTONS (messenger links)
+══════════════════════════════════════ */
+.hero-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(253,250,246,0.35);
+  color: var(--color-warm-white);
+  background: rgba(253,250,246,0.04);
+  transition: border-color 0.3s, background 0.3s, transform 0.3s;
+  flex-shrink: 0;
+}
+.hero-icon-btn:hover {
+  border-color: var(--color-warm-white);
+  background: rgba(253,250,246,0.14);
+  transform: translateY(-2px);
+}
+@media (max-width: 640px) {
+  .hero-icon-btn { width: 40px; height: 40px; }
+}
+
+/* ══════════════════════════════════════
    CONTACT PILLS
 ══════════════════════════════════════ */
 .contact-pill {
@@ -201,8 +271,8 @@ body {
   background: transparent;
   position: relative;
   overflow: hidden;
-  transition: color 0.38s, border-color 0.38s, transform 0.38s cubic-bezier(0.22,1,0.36,1);
-  border-radius: 1px;
+  transition: color 0.38s, border-color 0.38s, transform 0.38s cubic-bezier(0.22,1,0.36,1), box-shadow 0.38s ease;
+  border-radius: 999px;
 }
 .contact-pill::before {
   content: "";
@@ -213,7 +283,7 @@ body {
   z-index: 0;
 }
 .contact-pill:hover::before { transform: scaleX(1); }
-.contact-pill:hover { border-color: var(--color-graphite); color: var(--color-graphite); transform: translateY(-3px); }
+.contact-pill:hover { border-color: var(--color-graphite); color: var(--color-graphite); transform: translateY(-3px); box-shadow: 0 10px 24px rgba(46,42,38,0.1); }
 .contact-pill > * { position: relative; z-index: 1; }
 
 /* ══════════════════════════════════════
@@ -353,6 +423,7 @@ footer img:hover { filter: opacity(1); }
 .filter-btn:hover {
   border-color: var(--color-graphite);
   color: var(--color-graphite);
+  transform: translateY(-2px);
 }
 .filter-btn.active {
   background: var(--color-graphite);
@@ -380,11 +451,6 @@ footer img:hover { filter: opacity(1); }
 .scroll-progress {
   background: linear-gradient(to right, var(--color-accent), var(--color-beige));
 }
-
-/* ══════════════════════════════════════
-   CURSOR
-══════════════════════════════════════ */
-.cursor-ring { transition: border-color 0.3s, width 0.3s, height 0.3s; }
 
 /* ══════════════════════════════════════
    TYPOGRAPHY REFINEMENTS
@@ -454,12 +520,13 @@ h1, h2, h3 {
     border: 1px solid var(--color-sand) !important;
     border-bottom-width: 1px !important;
     background: var(--color-cream);
-    border-radius: 2px;
+    border-radius: 10px;
     text-align: center;
     display: flex;
     align-items: center;
     justify-content: center;
     white-space: nowrap;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
   }
 
   .card-price-line button:active {
